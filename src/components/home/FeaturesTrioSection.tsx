@@ -54,18 +54,38 @@ export const FeaturesTrioSection: React.FC = () => {
           <div
             className={`${styles.features__row} ${styles["features__row--reverse-mobile"]}`}
           >
-            <div className={styles.features__media}>
-              <img
-                src="https://cdn.loom.com/assets/marketing/home/screen.jpg"
-                alt="Share or embed video anywhere"
-                className={styles.features__photo}
-              />
+            <div className={styles.features__media} style={{ backgroundColor: "#E9F2FE", padding: "24px" }}>
+              <div
+                style={{
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: "18px",
+                  padding: "20px",
+                  boxShadow: "0 12px 28px rgba(17,18,20,0.08)",
+                }}
+              >
+                <div style={{ fontSize: "12px", fontWeight: 700, color: "#1868DB", marginBottom: "10px" }}>
+                  #product-launches · Slack
+                </div>
+                <div style={{ fontSize: "14px", fontWeight: 600, marginBottom: "14px" }}>
+                  Ayana shared a Loom: “Q4 Onboarding Funnel Walkthrough”
+                </div>
+                <div
+                  style={{
+                    height: "150px",
+                    borderRadius: "12px",
+                    background: "linear-gradient(135deg, #1868DB 0%, #5243AA 100%)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "#FFFFFF",
+                    fontWeight: 700,
+                    fontSize: "15px",
+                  }}
+                >
+                  ▶ 2:14 · Embedded Player Preview
+                </div>
+              </div>
               <div className={styles["features__embed-pill"]}>
-                <img
-                  src="https://cdn.loom.com/assets/marketing/home/bubbs/ayana-sm.jpg"
-                  alt="Ayana"
-                  className={styles["features__mini-avatar"]}
-                />
                 <span>Embedded in Slack · Jira · Notion</span>
               </div>
             </div>
@@ -105,18 +125,32 @@ export const FeaturesTrioSection: React.FC = () => {
               </Link>
             </div>
 
-            <div className={styles.features__media}>
-              <img
-                src="https://cdn.loom.com/assets/marketing/home/visual-studio-code.jpg"
-                alt="Code walkthrough with Loom"
-                className={styles.features__photo}
-              />
+            <div className={styles.features__media} style={{ backgroundColor: "#1D1F24", padding: "24px", minHeight: "300px" }}>
+              <div
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "12.5px",
+                  lineHeight: 1.65,
+                  color: "#E2E8F0",
+                  paddingBottom: "72px",
+                }}
+              >
+                <div style={{ color: "#66A3FF", marginBottom: "8px" }}>// src/api/checkout.ts</div>
+                <div>export async function applyCoupon(code: string) &#123;</div>
+                <div style={{ paddingLeft: "16px", color: "#9AE6B4" }}>
+                  const res = await fetch(&quot;/api/coupons/&quot; + code);
+                </div>
+                <div style={{ paddingLeft: "16px", color: "#FBD38D" }}>
+                  if (!res.ok) return &#123; valid: false &#125;;
+                </div>
+                <div>&#125;</div>
+              </div>
               <div className={styles["features__engage-overlay"]}>
-                <img
-                  src="https://cdn.loom.com/assets/marketing/home/bubbs/jai-sm.jpg"
-                  alt="Jai presenter"
-                  className={styles.features__presenter}
-                />
+                <svg viewBox="0 0 56 56" width="56" height="56" className={styles.features__presenter} aria-label="Jai presenter">
+                  <rect width="56" height="56" fill="#5243AA" />
+                  <circle cx="28" cy="22" r="9" fill="#F6D5B8" />
+                  <path d="M12 54c2-12 8-17 16-17s14 5 16 17" fill="#FFFFFF" />
+                </svg>
                 <div className={styles.features__reactions}>
                   {["😂", "😍", "😮", "🙌", "👍"].map((emoji) => (
                     <button

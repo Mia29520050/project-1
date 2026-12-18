@@ -193,11 +193,25 @@ export const UseCaseSalesPage: React.FC = () => {
                 boxShadow: "var(--lns-shadow-large)",
               }}
             >
-              <img
-                src="https://cdn.loom.com/assets/marketing/home/screen.jpg"
-                alt={current.title}
-                style={{ width: "100%", height: "230px", objectFit: "cover", borderRadius: "14px" }}
-              />
+              <div
+                style={{
+                  height: "230px",
+                  borderRadius: "14px",
+                  background: "linear-gradient(135deg, #2D1E3E 0%, #1868DB 100%)",
+                  color: "#FFFFFF",
+                  padding: "24px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                <span style={{ fontSize: "12px", fontWeight: 700, opacity: 0.8 }}>
+                  LOOM WORKFLOW PREVIEW
+                </span>
+                <div style={{ fontSize: "20px", fontWeight: 700 }}>
+                  {current.id}: {current.title}
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -187,7 +187,7 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           aria-expanded={isOpen}
-          onClick={() => setOpenMenu(isOpen ? null : key)}
+          onClick={() => setOpenMenu(key)}
           className={`${styles.navbar__trigger} ${
             isOpen ? styles["navbar__trigger--open"] : ""
           }`}

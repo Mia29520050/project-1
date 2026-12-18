@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, ChevronDown, Minus, Sparkles } from "lucide-react";
+import styles from "./PricingPage.module.scss";
 
 const COMPARISON_CATEGORIES = [
   {
@@ -86,42 +87,17 @@ export const PricingPage: React.FC = () => {
   const tierHigh = tierLow + 9;
 
   return (
-    <main style={{ paddingBottom: "96px" }}>
+    <main className={styles.pricing}>
       {/* Header */}
-      <section
-        style={{
-          paddingTop: "64px",
-          paddingBottom: "40px",
-          textAlign: "center",
-        }}
-      >
+      <section className={styles.pricing__hero}>
         <div className="loom-container">
           <h1 className="heading-hero">Choose the plan that fits your team</h1>
-          <p
-            style={{
-              marginTop: "16px",
-              fontSize: "18px",
-              color: "var(--lns-color-grey6)",
-            }}
-          >
+          <p className={styles.pricing__subtitle}>
             Start recording for free, or unlock unlimited video and AI workflows.
           </p>
 
           {/* Controls: Team Size + Billing Toggle */}
-          <div
-            style={{
-              marginTop: "36px",
-              display: "inline-flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "24px",
-              backgroundColor: "#F8F8F8",
-              padding: "14px 24px",
-              borderRadius: "20px",
-              border: "1px solid var(--ds-border)",
-            }}
-          >
+          <div className={styles.pricing__controls}>
             <label
               style={{
                 display: "inline-flex",
@@ -230,26 +206,9 @@ export const PricingPage: React.FC = () => {
 
       {/* 4 Pricing Cards */}
       <section className="loom-container">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-            gap: "20px",
-            alignItems: "stretch",
-          }}
-        >
+        <div className={styles.pricing__grid}>
           {/* Starter */}
-          <div
-            style={{
-              backgroundColor: "#FFFFFF",
-              borderRadius: "24px",
-              padding: "28px 24px",
-              border: "1px solid var(--ds-border)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
+          <div className={styles.pricing__card}>
             <div>
               <h2 className="heading-md">Starter</h2>
               <p style={{ fontSize: "14px", color: "var(--lns-color-grey6)", marginTop: "6px" }}>
@@ -276,17 +235,7 @@ export const PricingPage: React.FC = () => {
           </div>
 
           {/* Business */}
-          <div
-            style={{
-              backgroundColor: "#FFFFFF",
-              borderRadius: "24px",
-              padding: "28px 24px",
-              border: "1px solid var(--ds-border)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
+          <div className={styles.pricing__card}>
             <div>
               <h2 className="heading-md">Business</h2>
               <p style={{ fontSize: "14px", color: "var(--lns-color-grey6)", marginTop: "6px" }}>
@@ -316,26 +265,8 @@ export const PricingPage: React.FC = () => {
           </div>
 
           {/* Business + AI (Highlighted) */}
-          <div
-            style={{
-              padding: "2.5px",
-              borderRadius: "26px",
-              background: "var(--lns-gradient-ai-primary)",
-              boxShadow: "0 18px 42px rgba(24, 104, 219, 0.16)",
-              display: "flex",
-            }}
-          >
-            <div
-              style={{
-                backgroundColor: "#FFFFFF",
-                borderRadius: "24px",
-                padding: "28px 24px",
-                width: "100%",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
+          <div className={styles["pricing__card-featured-wrap"]}>
+            <div className={styles["pricing__card-featured-inner"]}>
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <h2 className="heading-md">Business + AI</h2>
@@ -385,17 +316,7 @@ export const PricingPage: React.FC = () => {
           </div>
 
           {/* Enterprise */}
-          <div
-            style={{
-              backgroundColor: "#111214",
-              color: "#FFFFFF",
-              borderRadius: "24px",
-              padding: "28px 24px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-            }}
-          >
+          <div className={`${styles.pricing__card} ${styles["pricing__card--dark"]}`}>
             <div>
               <h2 className="heading-md" style={{ color: "#FFFFFF" }}>Enterprise</h2>
               <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.7)", marginTop: "6px" }}>

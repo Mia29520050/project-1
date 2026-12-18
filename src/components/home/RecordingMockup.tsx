@@ -101,10 +101,18 @@ export const RecordingMockup: React.FC = () => {
 
             <div className={styles.mockup__overlay}>
               <div className={styles.mockup__bubble}>
-                <img
-                  src="https://cdn.loom.com/assets/marketing/home/bubbs/ayana-sm.jpg"
-                  alt="Presenter webcam bubble"
-                />
+                <svg viewBox="0 0 92 92" width="100%" height="100%" aria-label="Presenter webcam bubble">
+                  <defs>
+                    <linearGradient id="ayanaGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#1868DB" />
+                      <stop offset="100%" stopColor="#6E5DC6" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="92" height="92" fill="url(#ayanaGrad)" />
+                  <circle cx="46" cy="36" r="15" fill="#F6D5B8" />
+                  <path d="M20 88c2-18 14-27 26-27s24 9 26 27" fill="#FFFFFF" opacity="0.95" />
+                  <path d="M31 32c0-10 7-17 15-17s15 7 15 17c-4-4-10-6-15-6s-11 2-15 6z" fill="#292A2E" />
+                </svg>
               </div>
 
               <div className={styles.mockup__toolbar}>

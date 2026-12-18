@@ -76,13 +76,23 @@ export const EnterprisePage: React.FC = () => {
               borderTopRightRadius: "24px",
               overflow: "hidden",
               border: "1px solid rgba(255,255,255,0.12)",
+              backgroundColor: "#FFFFFF",
+              color: "#111214",
+              padding: "28px",
+              textAlign: "left",
             }}
           >
-            <img
-              src="https://cdn.loom.com/assets/marketing/home/enterprise.webp"
-              alt="Q1 Results Overview Enterprise Workspace"
-              style={{ width: "100%" }}
-            />
+            <div style={{ fontWeight: 700, fontSize: "16px", marginBottom: "16px" }}>
+              Q1 Results Overview · Enterprise Workspace
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "14px" }}>
+              {["Executive Town Hall", "Product Roadmap Q2", "Customer Onboarding Playbook"].map((t) => (
+                <div key={t} style={{ backgroundColor: "#F8F8F8", borderRadius: "14px", padding: "16px", border: "1px solid rgba(11,18,14,0.08)" }}>
+                  <div style={{ height: "90px", borderRadius: "10px", background: "linear-gradient(135deg, #1868DB 0%, #1C2B42 100%)", marginBottom: "10px" }} />
+                  <div style={{ fontWeight: 700, fontSize: "14px" }}>{t}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
