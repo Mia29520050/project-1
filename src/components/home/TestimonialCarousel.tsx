@@ -99,7 +99,11 @@ export const TestimonialCarousel: React.FC = () => {
         </div>
 
         {/* Active centered card */}
-        <figure className={styles.testimonials__card} style={{ margin: 0 }}>
+        <figure
+          key={current.name}
+          className={`${styles.testimonials__card} hero-enter`}
+          style={{ margin: 0, animationDuration: "320ms" }}
+        >
           <button
             type="button"
             aria-label="Previous testimonial"

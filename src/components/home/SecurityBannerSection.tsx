@@ -1,10 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useInView } from "../../hooks/useInView";
 import styles from "./SecurityBannerSection.module.scss";
 
 export const SecurityBannerSection: React.FC = () => {
+  const { ref, inView } = useInView<HTMLElement>();
+
   return (
-    <section className={styles.security}>
+    <section
+      ref={ref}
+      className={`${styles.security} reveal-up ${inView ? "reveal-up--visible" : ""}`}
+    >
       <div className={styles.security__plate}>
         <div className={`loom-container ${styles.security__inner}`}>
           <h2 className={`heading-xl ${styles.security__title}`}>

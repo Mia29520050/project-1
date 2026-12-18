@@ -8,15 +8,21 @@ export const HeroSection: React.FC = () => {
   return (
     <section className={styles.hero}>
       <div className="loom-container">
-        <h1 className={`heading-hero ${styles.hero__title}`}>
+        <h1 className={`heading-hero hero-enter ${styles.hero__title}`}>
           One video is worth a thousand words
         </h1>
-        <p className={styles.hero__subtitle}>
+        <p
+          className={`hero-enter ${styles.hero__subtitle}`}
+          style={{ animationDelay: "90ms" }}
+        >
           Easily record and share AI-powered video messages with your teammates
           and customers to supercharge productivity
         </p>
 
-        <div className={styles.hero__actions}>
+        <div
+          className={`hero-enter ${styles.hero__actions}`}
+          style={{ animationDelay: "160ms" }}
+        >
           <Link to="/signup" className="btn-pill btn-primary">
             Get Loom for free
           </Link>
@@ -26,7 +32,10 @@ export const HeroSection: React.FC = () => {
           </Link>
         </div>
 
-        <div className={styles.hero__player}>
+        <div
+          className={`hero-enter ${styles.hero__player}`}
+          style={{ animationDelay: "230ms" }}
+        >
           <LoomPlayer />
         </div>
       </div>

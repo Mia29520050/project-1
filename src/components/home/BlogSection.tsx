@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { useInView } from "../../hooks/useInView";
 import styles from "./BlogSection.module.scss";
 
 const BLOG_POSTS = [
@@ -18,8 +19,13 @@ const BLOG_POSTS = [
 ];
 
 export const BlogSection: React.FC = () => {
+  const { ref, inView } = useInView<HTMLElement>();
+
   return (
-    <section className={styles.blog}>
+    <section
+      ref={ref}
+      className={`${styles.blog} reveal-up ${inView ? "reveal-up--visible" : ""}`}
+    >
       <div className={styles.blog__plate}>
         <div className="loom-container">
           <div className={styles.blog__header}>

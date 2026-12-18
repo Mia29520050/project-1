@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useInView } from "../../hooks/useInView";
 import styles from "./UseCasesSection.module.scss";
 
 const USE_CASES = [
@@ -34,8 +35,13 @@ const USE_CASES = [
 ];
 
 export const UseCasesSection: React.FC = () => {
+  const { ref, inView } = useInView<HTMLElement>();
+
   return (
-    <section className={styles["use-cases"]}>
+    <section
+      ref={ref}
+      className={`${styles["use-cases"]} reveal-up ${inView ? "reveal-up--visible" : ""}`}
+    >
       <div className="loom-container">
         <h2 className={`heading-xl ${styles["use-cases__heading"]}`}>
           Video messaging for all use cases

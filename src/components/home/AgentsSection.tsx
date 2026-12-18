@@ -1,9 +1,15 @@
 import React from "react";
+import { useInView } from "../../hooks/useInView";
 import styles from "./AgentsSection.module.scss";
 
 export const AgentsSection: React.FC = () => {
+  const { ref, inView } = useInView<HTMLElement>();
+
   return (
-    <section className={styles.agents}>
+    <section
+      ref={ref}
+      className={`${styles.agents} reveal-up ${inView ? "reveal-up--visible" : ""}`}
+    >
       <div className={styles.agents__plate}>
         <div className={`loom-container ${styles.agents__grid}`}>
           <div>

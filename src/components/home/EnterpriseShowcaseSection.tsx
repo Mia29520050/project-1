@@ -1,11 +1,17 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
+import { useInView } from "../../hooks/useInView";
 import styles from "./EnterpriseShowcaseSection.module.scss";
 
 export const EnterpriseShowcaseSection: React.FC = () => {
+  const { ref, inView } = useInView<HTMLElement>();
+
   return (
-    <section className={styles.enterprise}>
+    <section
+      ref={ref}
+      className={`${styles.enterprise} reveal-up ${inView ? "reveal-up--visible" : ""}`}
+    >
       <div className={styles.enterprise__plate}>
         <div className="loom-container">
           <h2 className={`heading-xl ${styles.enterprise__title}`}>
@@ -34,8 +40,8 @@ export const EnterpriseShowcaseSection: React.FC = () => {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                opacity: 0.65,
                 pointerEvents: "none",
+                animation: "glow-breathe 6s ease-in-out infinite",
               }}
             />
             <img
