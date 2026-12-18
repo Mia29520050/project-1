@@ -1,5 +1,4 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
 import styles from "./AgentsSection.module.scss";
 
 export const AgentsSection: React.FC = () => {
@@ -7,31 +6,16 @@ export const AgentsSection: React.FC = () => {
     <section className={styles.agents}>
       <div className={styles.agents__plate}>
         <div className={`loom-container ${styles.agents__grid}`}>
-          <div className={styles["agents__visual-wrap"]}>
-            <div className={styles.agents__card}>
-              <div className={styles["agents__card-header"]}>
-                <span className={styles["agents__card-label"]}>
-                  <Sparkles size={15} />
-                  Record for agent · MCP Ready
-                </span>
-                <span className={styles.agents__badge}>Prompt packaged</span>
-              </div>
-              <div className={styles.agents__code}>
-                <div>url: https://app.acme.io/checkout</div>
-                <div>clicks: [Button "Apply Promo", Input #coupon]</div>
-                <div>
-                  transcript: "When the coupon fails, show an inline error
-                  banner..."
-                </div>
-              </div>
-              <div className={styles.agents__tools}>
-                {["Cursor", "Claude", "Rovo Dev", "Copilot"].map((tool) => (
-                  <span key={tool} className={styles["agents__tool-chip"]}>
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <div>
+            <img
+              src="/assets/home/agents-visual.png"
+              alt="Record for agent and MCP tools in Loom"
+              style={{
+                width: "100%",
+                height: "auto",
+                borderRadius: "var(--radius-int, 41.7px)",
+              }}
+            />
           </div>
 
           <div>

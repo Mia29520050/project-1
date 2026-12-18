@@ -20,7 +20,7 @@ export const HeroSection: React.FC = () => {
           <Link to="/signup" className="btn-pill btn-primary">
             Get Loom for free
           </Link>
-          <Link to="/download" className="btn-pill btn-outline">
+          <Link to="/download" className="btn-pill btn-soft">
             <Download size={17} />
             <span>Install Chrome Extension</span>
           </Link>

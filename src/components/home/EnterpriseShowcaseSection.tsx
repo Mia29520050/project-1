@@ -22,29 +22,43 @@ export const EnterpriseShowcaseSection: React.FC = () => {
 
           <div
             className={styles.enterprise__mockup}
-            style={{ backgroundColor: "#FFFFFF", color: "#111214", padding: "24px", textAlign: "left" }}
+            style={{ position: "relative", border: "none", boxShadow: "none" }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "18px" }}>
-              <strong style={{ fontSize: "16px" }}>Q1 Results Overview · Enterprise Library</strong>
-              <span style={{ fontSize: "12px", fontWeight: 700, color: "#1868DB", backgroundColor: "#E9F2FE", padding: "4px 10px", borderRadius: "9999px" }}>
-                SSO &amp; SCIM Protected
-              </span>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "14px" }}>
-              {[
-                { title: "Q1 Revenue Recap", views: "1,420 views", dur: "4:12" },
-                { title: "Engineering All-Hands", views: "892 views", dur: "12:05" },
-                { title: "Security & SOC 2 Audit", views: "418 views", dur: "3:40" },
-              ].map((v) => (
-                <div key={v.title} style={{ backgroundColor: "#F8F8F8", borderRadius: "14px", padding: "14px", border: "1px solid rgba(11,18,14,0.08)" }}>
-                  <div style={{ height: "84px", borderRadius: "10px", background: "linear-gradient(135deg, #1868DB 0%, #1C2B42 100%)", marginBottom: "10px", display: "flex", alignItems: "flex-end", justifyContent: "flex-end", padding: "8px", color: "#FFFFFF", fontSize: "11px", fontWeight: 700 }}>
-                    {v.dur}
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: "13.5px" }}>{v.title}</div>
-                  <div style={{ fontSize: "12px", color: "#6B6E76", marginTop: "3px" }}>{v.views}</div>
-                </div>
-              ))}
-            </div>
+            <img
+              src="/assets/home/glow.webp"
+              alt=""
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                opacity: 0.65,
+                pointerEvents: "none",
+              }}
+            />
+            <img
+              src="/assets/home/enterprise.webp"
+              alt="Loom for Enterprise Results Overview"
+              style={{ position: "relative", width: "100%", display: "block" }}
+            />
+            <video
+              src="/assets/videos/angelina.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              style={{
+                position: "absolute",
+                width: "20%",
+                right: "16%",
+                bottom: "12%",
+                borderRadius: "9999px",
+                border: "3px solid #FFFFFF",
+                boxShadow: "0 12px 32px rgba(0,0,0,0.35)",
+              }}
+            />
           </div>
         </div>
       </div>

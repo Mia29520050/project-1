@@ -4,67 +4,67 @@ import styles from "./TestimonialCarousel.module.scss";
 
 interface Testimonial {
   company: string;
+  logo: string;
   quote: string;
   name: string;
   role: string;
-  initials: string;
-  accent: string;
+  avatar: string;
 }
 
 const TESTIMONIALS: Testimonial[] = [
   {
     company: "SevenSevenSix",
+    logo: "/assets/logos/sevensevensix.svg",
     quote:
       "Loom enables us to maximize our impact as a distributed company by helping us collaborate and share ideas more easily.",
     name: "Alexis Ohanian",
     role: "Founder, SevenSevenSix",
-    initials: "AO",
-    accent: "#1868DB",
+    avatar: "/assets/avatars/alexis.jpg",
   },
   {
     company: "HubSpot",
+    logo: "/assets/logos/hubspot.svg",
     quote:
       "Loom has been a game-changer for our remote culture. We can communicate complex ideas quickly without scheduling another meeting.",
     name: "Katie Burke",
     role: "Chief People Officer, HubSpot",
-    initials: "KB",
-    accent: "#FF5C35",
+    avatar: "/assets/avatars/katie.webp",
   },
   {
     company: "Pearson",
+    logo: "/assets/logos/pearson.svg",
     quote:
       "With Loom, our global teams stay aligned across time zones. Watching a two-minute video is infinitely clearer than reading a wall of text.",
     name: "Erica Goodell",
-    role: "VP of Learning Design, Pearson",
-    initials: "EG",
-    accent: "#007FA3",
+    role: "Customer Success, Pearson",
+    avatar: "/assets/avatars/erica.jpg",
   },
   {
     company: "Typeform",
+    logo: "/assets/logos/typeform.svg",
     quote:
       "Async video lets our engineers and designers show their work in context, cutting review cycles in half.",
-    name: "David Okuniev",
-    role: "Co-founder, Typeform",
-    initials: "DO",
-    accent: "#262627",
+    name: "David Okuinev",
+    role: "Co-CEO, Typeform",
+    avatar: "/assets/avatars/david.jpg",
   },
   {
     company: "HubSpot",
+    logo: "/assets/logos/hubspot.svg",
     quote:
       "Our marketing and product teams use Loom every single day to walk through campaign launches, analytics, and feedback.",
     name: "Kieran Flanagan",
-    role: "SVP Marketing, HubSpot",
-    initials: "KF",
-    accent: "#FF5C35",
+    role: "VP of Marketing, HubSpot",
+    avatar: "/assets/avatars/kieran.jpg",
   },
   {
     company: "MetaLab",
+    logo: "/assets/logos/metalab.svg",
     quote:
       "Clients love receiving personalized Loom walkthroughs of design milestones—it builds trust faster than any status email.",
     name: "Andrew Reynolds",
-    role: "Head of Design, MetaLab",
-    initials: "AR",
-    accent: "#5243AA",
+    role: "Design Lead, MetaLab",
+    avatar: "/assets/avatars/andrew.webp",
   },
 ];
 
@@ -87,7 +87,7 @@ export const TestimonialCarousel: React.FC = () => {
             onClick={prev}
             className={`${styles.testimonials__arrow} ${styles["testimonials__arrow--prev"]}`}
           >
-            <ArrowLeft size={19} />
+            <ArrowLeft size={20} />
           </button>
 
           <button
@@ -96,22 +96,25 @@ export const TestimonialCarousel: React.FC = () => {
             onClick={next}
             className={`${styles.testimonials__arrow} ${styles["testimonials__arrow--next"]}`}
           >
-            <ArrowRight size={19} />
+            <ArrowRight size={20} />
           </button>
 
-          <div className={styles.testimonials__company}>{current.company}</div>
+          <img
+            src={current.logo}
+            alt={current.company}
+            className={styles["testimonials__company-logo"]}
+          />
 
           <blockquote className={styles.testimonials__quote}>
             “{current.quote}”
           </blockquote>
 
           <div className={styles.testimonials__author}>
-            <span
+            <img
+              src={current.avatar}
+              alt={current.name}
               className={styles.testimonials__avatar}
-              style={{ backgroundColor: current.accent }}
-            >
-              {current.initials}
-            </span>
+            />
             <div className={styles["testimonials__author-info"]}>
               <div className={styles["testimonials__author-name"]}>
                 {current.name}

@@ -3,18 +3,19 @@
 
 .bottom-cta {
   position: relative;
-  margin-bottom: -56px;
-  z-index: 10;
   padding-inline: 24px;
+  padding-block: 24px 64px;
+  background: linear-gradient(180deg, $color-white 55%, $color-blue-10 55%);
 
   @include mobile {
     padding-inline: 16px;
+    padding-block: 16px 40px;
   }
 
   &__card {
     background-color: $color-surface;
-    border-radius: $radius-player;
-    padding: 44px 42px;
+    border-radius: $radius-int;
+    padding: 52px 48px;
     box-shadow: $shadow-thd;
     border: 1px solid rgba(11, 18, 14, 0.06);
     display: flex;

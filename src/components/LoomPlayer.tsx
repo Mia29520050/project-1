@@ -14,6 +14,8 @@ interface LoomPlayerProps {
   title?: string;
   author?: string;
   durationLabel?: string;
+  posterUrl?: string;
+  videoUrl?: string;
   aspectRatio?: string;
 }
 
@@ -23,39 +25,33 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
   title = "Unstuck your team with Loom",
   author = "Loom Team",
   durationLabel = "1 min",
+  posterUrl = "/assets/home/hero-poster.jpg",
+  videoUrl = "/assets/videos/hero.mp4",
   aspectRatio = "16 / 9",
 }) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(0);
-  const [duration] = useState(60);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(60);
   const [currentTime, setCurrentTime] = useState(0);
   const [showMenu, setShowMenu] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
-
   const togglePlay = () => {
-    setIsPlaying((prev) => !prev);
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
   };
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const rate = SPEEDS[speedIndex];
-    const timer = setInterval(() => {
-      setCurrentTime((prev) => {
-        const next = prev + 0.25 * rate;
-        if (next >= duration) {
-          setIsPlaying(false);
-          return 0;
-        }
-        return next;
-      });
-    }, 250);
-    return () => clearInterval(timer);
-  }, [isPlaying, speedIndex, duration]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -75,16 +71,26 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
   }, []);
 
   const cycleSpeed = () => {
-    setSpeedIndex((prev) => (prev + 1) % SPEEDS.length);
+    const next = (speedIndex + 1) % SPEEDS.length;
+    setSpeedIndex(next);
+    if (videoRef.current) {
+      videoRef.current.playbackRate = SPEEDS[next];
+    }
   };
 
   const toggleMute = () => {
-    setIsMuted((prev) => !prev);
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+    }
+    setIsMuted(!isMuted);
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = Number(e.target.value);
-    setCurrentTime((val / 100) * duration);
+    setProgress(val);
+    if (videoRef.current && duration > 0) {
+      videoRef.current.currentTime = (val / 100) * duration;
+    }
   };
 
   const handleFullscreen = () => {
@@ -102,115 +108,27 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
     return `${m}:${s.toString().padStart(2, "0")}`;
   };
 
-  const activeSlide =
-    currentTime < 20
-      ? {
-          tag: "0:00 · RECORD SCREEN & CAM",
-          heading: "Skip the 30-minute status meeting",
-          sub: "Record your screen, voice, and camera in one click and share an instant link.",
-        }
-      : currentTime < 40
-      ? {
-          tag: "0:20 · LOOM AI",
-          heading: "Auto titles, summaries & chapters",
-          sub: "Loom AI removes filler words and writes the recap for your team automatically.",
-        }
-      : {
-          tag: "0:40 · ASYNC COLLABORATION",
-          heading: "Timestamped comments & reactions",
-          sub: "Teammates reply right on the video timeline across any time zone.",
-        };
-
   return (
-    <div
-      ref={containerRef}
-      className={styles.player}
-      style={{ aspectRatio }}
-    >
-      {/* Interactive Loom Walkthrough Canvas (zero external media failures) */}
-      <div
+    <div ref={containerRef} className={styles.player} style={{ aspectRatio }}>
+      <video
+        ref={videoRef}
+        src={videoUrl}
+        poster={posterUrl}
+        playsInline
+        preload="metadata"
         onClick={togglePlay}
-        style={{
-          width: "100%",
-          height: "100%",
-          background:
-            "radial-gradient(circle at 20% 20%, #24488A 0%, #111622 55%, #0D0F14 100%)",
-          padding: "76px 36px 96px",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          textAlign: "center",
-          color: "#FFFFFF",
-          cursor: "pointer",
-          position: "relative",
+        onTimeUpdate={() => {
+          const vid = videoRef.current;
+          if (!vid) return;
+          setCurrentTime(vid.currentTime);
+          if (vid.duration) {
+            setDuration(vid.duration);
+            setProgress((vid.currentTime / vid.duration) * 100);
+          }
         }}
-      >
-        <div
-          style={{
-            backgroundColor: "rgba(255,255,255,0.08)",
-            border: "1px solid rgba(255,255,255,0.14)",
-            borderRadius: "20px",
-            padding: "28px 32px",
-            maxWidth: "680px",
-            width: "100%",
-            backdropFilter: "blur(10px)",
-          }}
-        >
-          <div
-            style={{
-              fontSize: "12px",
-              fontWeight: 700,
-              letterSpacing: "0.1em",
-              color: "#85B8FF",
-              marginBottom: "10px",
-            }}
-          >
-            {activeSlide.tag}
-          </div>
-          <div
-            style={{
-              fontSize: "clamp(1.25rem, 2.5vw, 2rem)",
-              fontWeight: 700,
-              lineHeight: 1.2,
-              marginBottom: "10px",
-            }}
-          >
-            {activeSlide.heading}
-          </div>
-          <div
-            style={{
-              fontSize: "clamp(0.875rem, 1.3vw, 1.05rem)",
-              color: "rgba(255,255,255,0.78)",
-              maxWidth: "540px",
-              marginInline: "auto",
-            }}
-          >
-            {activeSlide.sub}
-          </div>
-        </div>
-
-        {/* Circular Presenter Bubble */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "88px",
-            left: "28px",
-            width: "74px",
-            height: "74px",
-            borderRadius: "9999px",
-            overflow: "hidden",
-            border: "3px solid #FFFFFF",
-            boxShadow: "0 10px 24px rgba(0,0,0,0.4)",
-          }}
-        >
-          <svg viewBox="0 0 74 74" width="100%" height="100%" aria-hidden="true">
-            <rect width="74" height="74" fill="#1868DB" />
-            <circle cx="37" cy="28" r="12" fill="#F6D5B8" />
-            <path d="M15 70c2-15 12-22 22-22s20 7 22 22" fill="#FFFFFF" />
-          </svg>
-        </div>
-      </div>
+        onEnded={() => setIsPlaying(false)}
+        className={styles.player__video}
+      />
 
       <div className={styles.player__top}>
         <div className={styles["player__title-chip"]}>

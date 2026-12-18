@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import styles from "./UseCasesSection.module.scss";
 
 const USE_CASES = [
@@ -9,28 +8,28 @@ const USE_CASES = [
     description: "Personalize your pitch with video outreach to close more deals.",
     mod: "use-cases__card--sales",
     to: "/use-case/sales",
-    badge: "+19% reply rate",
+    img: "/assets/home/uc-sales.png",
   },
   {
     title: "Engineering",
     description: "Add visual context to your code to accelerate your sprints.",
     mod: "use-cases__card--eng",
     to: "/use-case/engineering",
-    badge: "PR walkthroughs",
+    img: "/assets/home/uc-eng.jpg",
   },
   {
     title: "Customer support",
     description: "Troubleshoot over video to reach resolutions faster.",
     mod: "use-cases__card--support",
     to: "/use-case/support",
-    badge: "Faster CSAT",
+    img: "/assets/home/uc-support.png",
   },
   {
     title: "Design",
     description: "Share ideas and provide feedback over video to enhance designs.",
     mod: "use-cases__card--design",
     to: "/use-case/design",
-    badge: "Async critiques",
+    img: "/assets/home/uc-design.png",
   },
 ];
 
@@ -49,20 +48,13 @@ export const UseCasesSection: React.FC = () => {
               to={uc.to}
               className={`${styles["use-cases__card"]} ${styles[uc.mod]}`}
             >
-              <div>
-                <span className={styles["use-cases__badge"]}>{uc.badge}</span>
-                <h3 className={`heading-md ${styles["use-cases__card-title"]}`}>
-                  {uc.title}
-                </h3>
-                <p className={styles["use-cases__card-desc"]}>
-                  {uc.description}
-                </p>
-              </div>
-
-              <span className={styles["use-cases__card-cta"]}>
-                <span>Explore {uc.title}</span>
-                <ArrowRight size={15} />
-              </span>
+              <img
+                src={uc.img}
+                alt={uc.title}
+                className={styles["use-cases__art"]}
+              />
+              <h3 className={styles["use-cases__card-title"]}>{uc.title}</h3>
+              <p className={styles["use-cases__card-desc"]}>{uc.description}</p>
             </Link>
           ))}
         </div>

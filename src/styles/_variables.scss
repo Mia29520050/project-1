@@ -1,22 +1,37 @@
 // ============================================================================
-// Design Tokens — Loom / Atlassian Design System
+// Design Tokens — Loom Official Root Variables (--thd-color-*)
 // ============================================================================
 
 // Brand Colors
 $color-brand-bold: #1868db;
 $color-brand-bold-hover: #1558bc;
 $color-brand-bold-active: #144794;
-$color-brand-boldest: #1c2b42;
+$color-brand-halo: #a3c3f1;
 $color-brand-subtlest: #e9f2fe;
 $color-brand-subtlest-hover: #cfe1fd;
 $color-brand-subtlest-active: #adcbff;
 
 // Plate & Accent Colors
+$color-white: #ffffff;
+$color-black: #101214;
+$color-black-neutral: #1e1f21;
 $color-blue-10: #e9f2fe;
+$color-blue-20: #cfe1fd;
 $color-blue-70: #1868db;
 $color-blue-80: #1558bc;
-$color-black: #111214;
-$color-grey-100: #1d1f24;
+$color-blue-90: #123263;
+$color-grey-100: #292a2e;
+$color-violet-10: #f8eefe;
+$color-violet-20: #eed7fc;
+$color-violet-40: #c97cf4;
+$color-violet-50: #bf63f3;
+$color-violet-90: #48245d;
+$color-green-10: #efffd6;
+$color-green-30: #b3df72;
+$color-green-50: #82b536;
+$color-yellow-10: #fff5d4;
+$color-record: #ff613d;
+$color-record-20: rgba(255, 97, 61, 0.125);
 $color-plum-dark: #2d1e3e;
 $color-purple-dark: #4c226a;
 
@@ -28,9 +43,9 @@ $color-neutral: rgba(5, 21, 36, 0.06);
 $color-neutral-bold: #292a2e;
 
 // Text Colors
-$color-text: #292a2e;
-$color-text-subtle: #505258;
-$color-text-muted: #6b6e76;
+$color-text: #101214;
+$color-text-subtle: #44474d;
+$color-text-muted: #5e626a;
 $color-text-inverse: #ffffff;
 
 // Borders
@@ -38,11 +53,11 @@ $color-border: rgba(11, 18, 14, 0.14);
 $color-border-input: #8c8f97;
 $color-border-focused: #4688ec;
 
-// Use-Case Pastel Card Surfaces
-$color-card-sales: #eff7c8;
-$color-card-eng: #ece8fc;
-$color-card-support: #e3f2fd;
-$color-card-design: #fdf1c7;
+// Use-Case Pastel Card Surfaces (exact Loom values)
+$color-card-sales: $color-green-10;
+$color-card-eng: $color-violet-10;
+$color-card-support: $color-blue-10;
+$color-card-design: $color-yellow-10;
 
 // AI Gradients
 $gradient-ai-primary: conic-gradient(
@@ -54,54 +69,46 @@ $gradient-ai-primary: conic-gradient(
 );
 
 // Typography
-$font-sans: "Atlassian Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont,
-  "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
+$font-display: "Charlie Display", "Atlassian Sans", ui-sans-serif, -apple-system,
+  BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
+$font-sans: "Charlie Text", "Atlassian Sans", ui-sans-serif, -apple-system,
+  BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
 $font-mono: "Atlassian Mono", ui-monospace, Menlo, monospace;
 
-$font-size-hero: clamp(2.25rem, 4.5vw, 3.5rem);
-$font-size-xl: clamp(2rem, 3.6vw, 3rem);
-$font-size-lg: clamp(1.625rem, 2.5vw, 2.25rem);
-$font-size-md: 1.5rem;
-$font-size-body-lg: 1.125rem;
-$font-size-body: 1rem;
-$font-size-sm: 0.875rem;
-$font-size-xs: 0.75rem;
+$font-size-hero: clamp(2.1875rem, 4.3vw, 4.375rem);
+$font-size-xl: clamp(2.1875rem, 4vw, 4.25rem);
+$font-size-lg: clamp(1.75rem, 3vw, 3rem);
+$font-size-md: clamp(1.375rem, 2.1vw, 2.1875rem);
+$font-size-xs-heading: clamp(1.125rem, 1.7vw, 1.6875rem);
+$font-size-body-lg: clamp(1.125rem, 1.6vw, 1.55rem);
+$font-size-body: clamp(1rem, 1.1vw, 1.1875rem);
+$font-size-sm: 0.9375rem;
+$font-size-xs: 0.78rem;
 
-// Spacing
-$space-1: 0.25rem;
-$space-2: 0.5rem;
-$space-3: 0.75rem;
-$space-4: 1rem;
-$space-5: 1.25rem;
-$space-6: 1.5rem;
-$space-8: 2rem;
-$space-10: 2.5rem;
-$space-12: 3rem;
-$space-16: 4rem;
-$space-20: 5rem;
-
-// Radii
+// Radii (exact Loom fluid radii)
 $radius-sm: 4px;
 $radius-md: 6px;
 $radius-lg: 8px;
 $radius-xl: 12px;
 $radius-2xl: 16px;
 $radius-3xl: 28px;
-$radius-player: 32px;
-$radius-plate: 48px;
-$radius-full: 9999px;
+$radius-int: clamp(2rem, 2.9vw, 2.75rem); // ~41.7px at 1440px
+$radius-player: $radius-int;
+$radius-plate: clamp(2.25rem, 4.7vw, 4.5rem); // ~68.9px at 1440px
+$radius-full: 624.9375rem;
 
 // Shadows
 $shadow-sm: 0 4px 10px hsla(0, 0%, 0%, 0.05);
 $shadow-md: 0 4px 10px hsla(0, 0%, 0%, 0.1);
 $shadow-lg: 0 6px 24px hsla(0, 0%, 0%, 0.1);
+$shadow-highlight: 0 0.9375rem 3.125rem 0 rgba(0, 0, 0, 0.25);
 $shadow-thd: 0 18px 48px rgba(17, 18, 20, 0.12), 0 4px 14px rgba(17, 18, 20, 0.06);
 
 // Layout & Breakpoints
-$container-max: 1280px;
-$container-wide: 1360px;
+$container-max: 1320px;
+$container-wide: 1520px;
 $nav-height: 90px;
-$nav-height-scrolled: 72px;
+$nav-height-scrolled: 76px;
 
 $bp-mobile: 767px;
 $bp-tablet-min: 768px;

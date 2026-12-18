@@ -4,6 +4,7 @@
 .testimonials {
   padding-block: 88px;
   overflow: hidden;
+  position: relative;
 
   @include mobile {
     padding-block: 56px;
@@ -12,16 +13,15 @@
   &__card {
     position: relative;
     background-color: $color-blue-10;
-    border-radius: 36px;
-    padding: 56px 32px;
+    border-radius: $radius-plate;
+    padding: 64px 56px;
     text-align: center;
-    max-width: 960px;
+    max-width: 1008px;
     margin-inline: auto;
-    box-shadow: 0 10px 30px rgba(24, 104, 219, 0.06);
 
     @include mobile {
-      padding: 40px 20px;
-      border-radius: 24px;
+      padding: 40px 20px 64px;
+      border-radius: $radius-3xl;
     }
   }
 
@@ -29,79 +29,77 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 46px;
-    height: 46px;
+    width: 52px;
+    height: 52px;
     border-radius: $radius-full;
     background-color: $color-surface;
-    color: $color-text;
+    color: $color-black;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 22px rgba(17, 18, 20, 0.14);
+    box-shadow: 0 8px 24px rgba(16, 18, 20, 0.14);
     border: 1px solid rgba(11, 18, 14, 0.06);
 
     @include mobile {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
     }
 
     &--prev {
-      left: -22px;
+      left: -26px;
 
       @include mobile {
-        left: 8px;
+        left: 14px;
         top: auto;
-        bottom: 16px;
+        bottom: 14px;
         transform: none;
       }
     }
 
     &--next {
-      right: -22px;
+      right: -26px;
 
       @include mobile {
-        right: 8px;
+        right: 14px;
         top: auto;
-        bottom: 16px;
+        bottom: 14px;
         transform: none;
       }
     }
   }
 
-  &__company {
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: $color-text;
-    margin-bottom: 22px;
+  &__company-logo {
+    height: 32px;
+    width: auto;
+    max-width: 180px;
+    margin: 0 auto 24px;
+    object-fit: contain;
+    filter: invert(13%) sepia(69%) saturate(2685%) hue-rotate(220deg)
+      brightness(94%) contrast(90%);
   }
 
   &__quote {
-    margin: 0 auto 30px;
-    max-width: 740px;
-    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-    color: $color-text;
+    margin: 0 auto 32px;
+    max-width: 780px;
+    font-family: $font-display;
+    font-size: $font-size-xs-heading;
+    font-weight: 700;
+    line-height: 1.333;
+    color: $color-black;
   }
 
   &__author {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
 
   &__avatar {
-    width: 44px;
-    height: 44px;
+    width: 64px;
+    height: 64px;
     border-radius: $radius-full;
-    color: $color-text-inverse;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(16, 18, 20, 0.1);
   }
 
   &__author-info {
@@ -110,11 +108,12 @@
 
   &__author-name {
     font-weight: 700;
-    font-size: 15px;
+    font-size: 16px;
+    color: $color-black;
   }
 
   &__author-role {
-    font-size: 13px;
+    font-size: 14px;
     color: $color-text-muted;
   }
 
