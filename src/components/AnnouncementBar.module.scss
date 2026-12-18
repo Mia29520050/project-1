@@ -1,0 +1,53 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.announcement {
+  background-color: $color-brand-bold;
+  color: $color-text-inverse;
+  font-size: 13.5px;
+  line-height: 1.4;
+  padding: 10px 48px 10px 20px;
+  position: relative;
+  text-align: center;
+  z-index: 60;
+
+  @include mobile {
+    font-size: 12.5px;
+    padding: 10px 40px 10px 14px;
+  }
+
+  &__inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__close {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-full;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+  }
+}

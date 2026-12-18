@@ -1,0 +1,215 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.features {
+  padding-block: 48px 96px;
+
+  @include mobile {
+    padding-block: 24px 64px;
+  }
+
+  &__heading {
+    text-align: center;
+    margin-bottom: 72px;
+
+    @include mobile {
+      margin-bottom: 44px;
+    }
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: 88px;
+
+    @include mobile {
+      gap: 56px;
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: center;
+
+    @include tablet-down {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    &--reverse-mobile {
+      @include tablet-down {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+    }
+  }
+
+  &__icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-xl;
+    background-color: $color-brand-subtlest;
+    color: $color-brand-bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  &__copy {
+    margin-top: 14px;
+    margin-bottom: 22px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: $color-text-muted;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: $color-brand-bold;
+  }
+
+  &__editor-box {
+    background-color: #f0f5ff;
+    border-radius: $radius-3xl;
+    padding: 28px;
+    border: 1px solid rgba(24, 104, 219, 0.12);
+
+    @include mobile {
+      padding: 18px;
+    }
+  }
+
+  &__editor-card {
+    background-color: $color-surface;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: $shadow-lg;
+  }
+
+  &__editor-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  &__editor-highlight {
+    color: $color-brand-bold;
+  }
+
+  &__timeline {
+    height: 52px;
+    border-radius: 10px;
+    background: linear-gradient(
+      90deg,
+      #1868db 0%,
+      #1868db 36%,
+      #e9f2fe 36%,
+      #e9f2fe 42%,
+      #1868db 42%,
+      #1868db 78%,
+      #cfe1fd 78%,
+      #cfe1fd 100%
+    );
+    margin-bottom: 14px;
+  }
+
+  &__chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: $color-text-subtle;
+  }
+
+  &__chip {
+    background-color: $color-grey-2;
+    padding: 5px 10px;
+    border-radius: $radius-lg;
+  }
+
+  &__media {
+    border-radius: $radius-3xl;
+    overflow: hidden;
+    position: relative;
+    box-shadow: $shadow-thd;
+
+    img.features__photo {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+
+      @include mobile {
+        height: 240px;
+      }
+    }
+  }
+
+  &__embed-pill {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(17, 18, 20, 0.82);
+    color: $color-text-inverse;
+    padding: 8px 14px;
+    border-radius: $radius-full;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__mini-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-full;
+    object-fit: cover;
+  }
+
+  &__engage-overlay {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__presenter {
+    width: 56px;
+    height: 56px;
+    border-radius: $radius-full;
+    border: 3px solid $color-surface;
+    object-fit: cover;
+  }
+
+  &__reactions {
+    background-color: $color-surface;
+    border-radius: $radius-full;
+    padding: 6px 12px;
+    display: inline-flex;
+    gap: 6px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  }
+
+  &__reaction-btn {
+    font-size: 18px;
+    padding: 4px 6px;
+    border-radius: $radius-full;
+
+    &--active {
+      background-color: $color-brand-subtlest;
+    }
+  }
+}

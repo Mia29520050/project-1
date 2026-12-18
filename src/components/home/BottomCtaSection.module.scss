@@ -1,0 +1,45 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.bottom-cta {
+  position: relative;
+  margin-bottom: -56px;
+  z-index: 10;
+  padding-inline: 24px;
+
+  @include mobile {
+    padding-inline: 16px;
+  }
+
+  &__card {
+    background-color: $color-surface;
+    border-radius: $radius-player;
+    padding: 44px 42px;
+    box-shadow: $shadow-thd;
+    border: 1px solid rgba(11, 18, 14, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    @include mobile {
+      padding: 28px 22px;
+      border-radius: 24px;
+    }
+  }
+
+  &__actions {
+    text-align: right;
+
+    @include mobile {
+      text-align: left;
+    }
+  }
+
+  &__caption {
+    font-size: 12.5px;
+    color: $color-text-muted;
+    margin-top: 10px;
+  }
+}

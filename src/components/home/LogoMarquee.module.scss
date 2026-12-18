@@ -1,0 +1,83 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.marquee-section {
+  padding-block: 72px;
+  text-align: center;
+
+  @include mobile {
+    padding-block: 48px;
+  }
+
+  &__title {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  &__cta {
+    margin-top: 26px;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 48px;
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+
+    &--left {
+      animation: marquee-left 42s linear infinite;
+    }
+
+    &--right {
+      animation: marquee-right 46s linear infinite;
+    }
+  }
+
+  &__item {
+    padding: 14px 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $color-text-muted;
+    opacity: 0.78;
+    white-space: nowrap;
+    user-select: none;
+
+    @include mobile {
+      padding: 10px 22px;
+      font-size: 16px;
+    }
+  }
+}

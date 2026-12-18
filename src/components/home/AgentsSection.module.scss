@@ -1,0 +1,125 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.agents {
+  padding-block: 24px;
+
+  &__plate {
+    @include rounded-plate;
+    background-color: $color-brand-bold;
+    color: $color-text-inverse;
+    padding: 64px 36px;
+
+    @include mobile {
+      padding: 40px 20px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: center;
+
+    @include tablet-down {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  &__visual-wrap {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: $radius-3xl;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+
+    @include mobile {
+      padding: 16px;
+    }
+  }
+
+  &__card {
+    background-color: $color-surface;
+    color: $color-black;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 20px 44px rgba(17, 18, 20, 0.24);
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  &__card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: $color-brand-bold;
+  }
+
+  &__badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    background-color: $color-brand-subtlest;
+    color: $color-brand-bold;
+    padding: 4px 10px;
+    border-radius: $radius-full;
+  }
+
+  &__code {
+    background-color: $color-grey-1;
+    border-radius: $radius-xl;
+    padding: 14px;
+    font-family: $font-mono;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: $color-text;
+    margin-bottom: 14px;
+    overflow-x: auto;
+  }
+
+  &__tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__tool-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: $radius-full;
+    background-color: $color-grey-2;
+    color: $color-text;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 5px 13px;
+    border-radius: $radius-full;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    color: $color-text-inverse;
+  }
+
+  &__body {
+    margin-top: 18px;
+    margin-bottom: 28px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+  }
+}

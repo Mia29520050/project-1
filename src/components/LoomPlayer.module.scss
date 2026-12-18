@@ -1,0 +1,202 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.player {
+  position: relative;
+  width: 100%;
+  border-radius: $radius-player;
+  overflow: hidden;
+  background-color: $color-black;
+  box-shadow: 0 24px 64px rgba(17, 18, 20, 0.16),
+    0 4px 16px rgba(17, 18, 20, 0.08);
+  border: 1px solid rgba(11, 18, 14, 0.08);
+
+  @include mobile {
+    border-radius: 20px;
+  }
+
+  &__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+  }
+
+  &__top {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+
+    @include mobile {
+      top: 10px;
+      left: 10px;
+      right: 10px;
+    }
+  }
+
+  &__title-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(17, 18, 20, 0.72);
+    backdrop-filter: blur(10px);
+    color: $color-text-inverse;
+    padding: 8px 14px;
+    border-radius: $radius-full;
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: auto;
+
+    @include mobile {
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+  }
+
+  &__avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: $radius-full;
+    background-color: $color-brand-bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__author {
+    opacity: 0.65;
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__duration-chip {
+    background-color: rgba(17, 18, 20, 0.72);
+    backdrop-filter: blur(10px);
+    color: $color-text-inverse;
+    padding: 6px 12px;
+    border-radius: $radius-full;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__play-overlay {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 76px;
+    height: 76px;
+    border-radius: $radius-full;
+    background-color: $color-brand-bold;
+    color: $color-text-inverse;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 32px rgba(24, 104, 219, 0.45);
+    transition: transform 160ms ease, background-color 160ms ease;
+
+    @include mobile {
+      width: 56px;
+      height: 56px;
+    }
+
+    &:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+      background-color: $color-brand-bold-hover;
+    }
+  }
+
+  &__controls {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    background-color: rgba(17, 18, 20, 0.82);
+    backdrop-filter: blur(12px);
+    border-radius: $radius-2xl;
+    padding: 10px 16px;
+    color: $color-text-inverse;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @include mobile {
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 8px 12px;
+    }
+  }
+
+  &__seek {
+    width: 100%;
+    accent-color: $color-brand-bold;
+    cursor: pointer;
+    height: 4px;
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
+
+  &__icon-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__time {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  &__speed {
+    background-color: rgba(255, 255, 255, 0.14);
+    padding: 4px 9px;
+    border-radius: $radius-full;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__menu {
+    position: absolute;
+    bottom: 36px;
+    right: 28px;
+    background-color: $color-grey-100;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 6px;
+    min-width: 160px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    z-index: 10;
+  }
+
+  &__menu-item {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+}

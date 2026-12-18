@@ -1,0 +1,46 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.security {
+  padding-block: 16px;
+
+  &__plate {
+    @include rounded-plate;
+    background-color: $color-black;
+    color: $color-text-inverse;
+    padding: 88px 28px;
+    text-align: center;
+
+    @include mobile {
+      padding: 56px 20px;
+    }
+  }
+
+  &__inner {
+    max-width: 740px;
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background-color: rgba(24, 104, 219, 0.22);
+    color: #66a3ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    color: $color-text-inverse;
+  }
+
+  &__body {
+    margin-top: 18px;
+    margin-bottom: 32px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+  }
+}

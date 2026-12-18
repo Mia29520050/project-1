@@ -1,0 +1,194 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: $color-surface;
+  border-bottom: 1px solid transparent;
+  transition: height 180ms ease, box-shadow 180ms ease,
+    background-color 180ms ease;
+
+  &--scrolled {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom-color: rgba(11, 18, 14, 0.08);
+    box-shadow: 0 4px 18px rgba(17, 18, 20, 0.05);
+
+    .navbar__inner {
+      height: $nav-height-scrolled;
+    }
+  }
+
+  &__inner {
+    @include container($container-wide);
+    height: $nav-height;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    transition: height 180ms ease;
+
+    @include mobile {
+      height: 70px;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    @include tablet-down {
+      display: none;
+    }
+  }
+
+  &__item-wrap {
+    position: relative;
+  }
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px;
+    border-radius: $radius-lg;
+    font-size: 15px;
+    font-weight: 500;
+    color: $color-text;
+    transition: color 140ms ease;
+
+    &--open {
+      color: $color-brand-bold;
+    }
+  }
+
+  &__chevron {
+    transition: transform 160ms ease;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__link {
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: $color-text;
+
+    &:hover {
+      color: $color-brand-bold;
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 340px;
+    background-color: $color-surface;
+    border-radius: $radius-2xl;
+    padding: 10px;
+    box-shadow: 0 18px 44px rgba(17, 18, 20, 0.14),
+      0 2px 10px rgba(17, 18, 20, 0.06);
+    border: 1px solid rgba(11, 18, 14, 0.08);
+    z-index: 100;
+  }
+
+  &__dropdown-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background-color 120ms ease;
+
+    &:hover {
+      background-color: #f0f5ff;
+    }
+  }
+
+  &__dropdown-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: $color-brand-subtlest;
+    color: $color-brand-bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__dropdown-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  &__dropdown-desc {
+    display: block;
+    font-size: 12.5px;
+    color: $color-text-muted;
+    margin-top: 2px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    @include tablet-down {
+      display: none;
+    }
+  }
+
+  &__signin {
+    padding: 8px 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  &__mobile-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: $radius-full;
+    background-color: $color-brand-subtlest;
+    color: $color-brand-bold;
+    align-items: center;
+    justify-content: center;
+
+    @include tablet-down {
+      display: inline-flex;
+    }
+  }
+
+  &__drawer {
+    background-color: $color-surface;
+    border-top: 1px solid $color-border;
+    padding: 20px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__drawer-link {
+    font-weight: 600;
+    padding-block: 6px;
+  }
+
+  &__drawer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid $color-border;
+  }
+}

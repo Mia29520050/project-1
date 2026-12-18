@@ -1,0 +1,71 @@
+import React from "react";
+import { ArrowRight } from "lucide-react";
+import styles from "./BlogSection.module.scss";
+
+const BLOG_POSTS = [
+  {
+    title: "When to Choose Synchronous Vs. Asynchronous Communication",
+    tag: "ASYNC WORK",
+    readTime: "6 min read",
+    href: "https://www.atlassian.com/blog/loom",
+  },
+  {
+    title: "Let Loom AI Do the Work: Say Goodbye to Manual Documentation",
+    tag: "LOOM AI",
+    readTime: "5 min read",
+    href: "https://www.atlassian.com/blog/loom",
+  },
+];
+
+export const BlogSection: React.FC = () => {
+  return (
+    <section className={styles.blog}>
+      <div className={styles.blog__plate}>
+        <div className="loom-container">
+          <div className={styles.blog__header}>
+            <div className={styles.blog__eyebrow}>FROM OUR BLOG</div>
+            <h2 className={`heading-xl ${styles.blog__title}`}>
+              How to use async video messaging to improve communication
+            </h2>
+          </div>
+
+          <div className={styles.blog__grid}>
+            {BLOG_POSTS.map((post) => (
+              <a
+                key={post.title}
+                href={post.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.blog__card}
+              >
+                <div>
+                  <div className={styles.blog__meta}>
+                    {post.tag} · {post.readTime}
+                  </div>
+                  <h3 className={`heading-md ${styles["blog__card-title"]}`}>
+                    {post.title}
+                  </h3>
+                </div>
+                <span className={styles.blog__read}>
+                  <span>Read the article</span>
+                  <ArrowRight size={16} />
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <div className={styles.blog__footer}>
+            <a
+              href="https://www.atlassian.com/blog/loom"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-pill btn-soft"
+            >
+              Explore our blog
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

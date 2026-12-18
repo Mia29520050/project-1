@@ -1,0 +1,97 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.use-cases {
+  padding-block: 96px;
+
+  @include mobile {
+    padding-block: 56px;
+  }
+
+  &__heading {
+    text-align: center;
+    margin-bottom: 52px;
+
+    @include mobile {
+      margin-bottom: 32px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    border-radius: $radius-3xl;
+    padding: 32px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 290px;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(17, 18, 20, 0.08);
+    }
+
+    &--sales {
+      background-color: $color-card-sales;
+    }
+    &--eng {
+      background-color: $color-card-eng;
+    }
+    &--support {
+      background-color: $color-card-support;
+    }
+    &--design {
+      background-color: $color-card-design;
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+    font-size: $font-size-xs;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: $radius-full;
+    background-color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 18px;
+  }
+
+  &__card-title {
+    margin-bottom: 12px;
+  }
+
+  &__card-desc {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: #3f4147;
+  }
+
+  &__card-cta {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: $color-black;
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: 42px;
+  }
+}
