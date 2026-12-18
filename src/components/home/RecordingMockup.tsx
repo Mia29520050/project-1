@@ -3,18 +3,18 @@ import { Link } from "react-router-dom";
 import { Pause, Play, Square, Trash2 } from "lucide-react";
 import styles from "./RecordingMockup.module.scss";
 
-const SCHEDULE_BLOCKS = [
-  { time: "8 AM", title: "Focus Work", color: "#F6E7A8" },
-  { time: "9 AM", title: "Results Report", color: "#D4E8FE" },
-  { time: "10 AM", title: "1:1 with Dereje", color: "#D8F3DC" },
-  { time: "11 AM", title: "Q4 Campaign Review", color: "#E5DDFB" },
-  { time: "12 PM", title: "Project Review", color: "#FCE2DB" },
-  { time: "1 PM", title: "1:1 with Sonya", color: "#D4E8FE" },
-  { time: "2 PM", title: "Quarterly Budget Meeting", color: "#F6E7A8" },
+const SLOTS = [
+  { time: "8AM", event: null },
+  { time: "9AM", event: { title: "Focus Work", tall: true } },
+  { time: "10AM", event: null },
+  { time: "11AM", event: { title: "1:1 with Dereje", tall: false } },
+  { time: "Noon", event: null },
+  { time: "1PM", event: { title: "1:1 with Sonya", tall: false } },
+  { time: "2PM", event: null },
 ];
 
 export const RecordingMockup: React.FC = () => {
-  const [seconds, setSeconds] = useState(48);
+  const [seconds, setSeconds] = useState(35);
   const [isPaused, setIsPaused] = useState(false);
   const [showResumeTooltip, setShowResumeTooltip] = useState(false);
 
@@ -46,7 +46,9 @@ export const RecordingMockup: React.FC = () => {
 
         <div className={styles.recording__grid}>
           <div>
-            <div className={styles.recording__dot} />
+            <div className={styles["recording__dot-wrap"]}>
+              <div className={styles.recording__dot} />
+            </div>
             <h3 className="heading-lg">Lightning fast screen recording</h3>
             <p className={styles.recording__copy}>
               Easily record your screen and camera. Record on any device using
@@ -70,36 +72,26 @@ export const RecordingMockup: React.FC = () => {
           </div>
 
           <div className={styles.mockup}>
-            <div className={styles.mockup__top}>
-              <div className={styles.mockup__dots}>
-                <span
-                  className={`${styles["mockup__win-dot"]} ${styles["mockup__win-dot--red"]}`}
-                />
-                <span
-                  className={`${styles["mockup__win-dot"]} ${styles["mockup__win-dot--yellow"]}`}
-                />
-                <span
-                  className={`${styles["mockup__win-dot"]} ${styles["mockup__win-dot--green"]}`}
-                />
-              </div>
-              <span className={styles.mockup__date}>Today · Calendar</span>
-            </div>
-
             <div className={styles.mockup__calendar}>
-              {SCHEDULE_BLOCKS.map((item) => (
-                <div key={item.time} className={styles.mockup__row}>
-                  <span className={styles.mockup__time}>{item.time}</span>
-                  <div
-                    className={styles.mockup__event}
-                    style={{ backgroundColor: item.color }}
-                  >
-                    {item.title}
+              {SLOTS.map((slot) => (
+                <div key={slot.time} className={styles.mockup__slot}>
+                  <span className={styles.mockup__time}>{slot.time}</span>
+                  <div className={styles.mockup__line}>
+                    {slot.event && (
+                      <div
+                        className={`${styles.mockup__event} ${
+                          slot.event.tall ? styles["mockup__event--tall"] : ""
+                        }`}
+                      >
+                        {slot.event.title}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className={styles.mockup__overlay}>
+            <div className={styles["mockup__center-overlay"]}>
               <div className={styles.mockup__bubble}>
                 <video
                   src="/assets/videos/angelina.mp4"
@@ -108,7 +100,6 @@ export const RecordingMockup: React.FC = () => {
                   loop
                   playsInline
                   aria-label="Presenter webcam bubble"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
 
@@ -123,12 +114,14 @@ export const RecordingMockup: React.FC = () => {
                   }}
                   className={styles["mockup__stop-btn"]}
                 >
-                  <Square size={10} fill="#FFFFFF" />
+                  <Square size={9} fill="#101214" />
                 </button>
 
                 <span className={styles.mockup__timer}>
                   {formatDuration(seconds)}
                 </span>
+
+                <span className={styles.mockup__divider} />
 
                 <div className={styles["mockup__pause-wrap"]}>
                   <button
@@ -141,7 +134,7 @@ export const RecordingMockup: React.FC = () => {
                     }}
                     className={styles["mockup__pause-btn"]}
                   >
-                    {isPaused ? <Play size={13} /> : <Pause size={13} />}
+                    {isPaused ? <Play size={14} fill="#101214" /> : <Pause size={14} fill="#101214" />}
                   </button>
 
                   {showResumeTooltip && (
@@ -155,7 +148,7 @@ export const RecordingMockup: React.FC = () => {
                   onClick={() => {
                     setIsPaused(true);
                     setShowResumeTooltip(true);
-                    setSeconds(48);
+                    setSeconds(35);
                   }}
                   className={styles["mockup__cancel-btn"]}
                 >

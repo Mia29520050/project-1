@@ -5,14 +5,14 @@ import styles from "./BlogSection.module.scss";
 const BLOG_POSTS = [
   {
     title: "When to Choose Synchronous Vs. Asynchronous Communication",
-    tag: "ASYNC WORK",
-    readTime: "6 min read",
-    href: "https://www.atlassian.com/blog/loom",
+    excerpt:
+      "This guide explores the intricacies of sync vs. async communication, helps you decide which is the best for your workflow, and introduces how screen recording like Loom bridges the gap between these communication styles.",
+    href: "https://www.atlassian.com/blog/loom/synchronous-vs-asynchronous",
   },
   {
     title: "Let Loom AI Do the Work: Say Goodbye to Manual Documentation",
-    tag: "LOOM AI",
-    readTime: "5 min read",
+    excerpt:
+      "With new Loom AI workflows, you turn any Loom into a written doc to draft SOPs, file Jira tickets, and more.",
     href: "https://www.atlassian.com/blog/loom",
   },
 ];
@@ -39,12 +39,8 @@ export const BlogSection: React.FC = () => {
                 className={styles.blog__card}
               >
                 <div>
-                  <div className={styles.blog__meta}>
-                    {post.tag} · {post.readTime}
-                  </div>
-                  <h3 className={`heading-md ${styles["blog__card-title"]}`}>
-                    {post.title}
-                  </h3>
+                  <h3 className={styles["blog__card-title"]}>{post.title}</h3>
+                  <p className={styles.blog__excerpt}>{post.excerpt}</p>
                 </div>
                 <span className={styles.blog__read}>
                   <span>Read the article</span>
@@ -59,7 +55,7 @@ export const BlogSection: React.FC = () => {
               href="https://www.atlassian.com/blog/loom"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-pill btn-soft"
+              className="btn-pill btn-dark"
             >
               Explore our blog
             </a>

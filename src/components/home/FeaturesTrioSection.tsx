@@ -1,10 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Scissors, Share2, MessageSquareHeart } from "lucide-react";
 import styles from "./FeaturesTrioSection.module.scss";
 
 export const FeaturesTrioSection: React.FC = () => {
-  const [selectedReaction, setSelectedReaction] = useState<string>("🙌");
 
   return (
     <section className={styles.features}>
@@ -142,76 +141,63 @@ export const FeaturesTrioSection: React.FC = () => {
               </Link>
             </div>
 
-            <div className={styles.features__media}>
+            <div
+              className={styles.features__media}
+              style={{ aspectRatio: "1 / 1", position: "relative" }}
+            >
               <img
                 src="/assets/home/vscode.webp"
                 alt="Code walkthrough with Loom"
-                className={styles.features__photo}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
               <div
                 style={{
                   position: "absolute",
                   inset: 0,
                   background:
-                    "linear-gradient(180deg, rgba(179, 223, 114, 0.25) 0%, rgba(16, 18, 20, 0.35) 100%)",
+                    "linear-gradient(180deg, rgba(179, 223, 114, 0.16) 0%, rgba(179, 223, 114, 0.28) 100%)",
                   pointerEvents: "none",
                 }}
               />
-              <div className={styles["features__engage-overlay"]}>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                  <video
-                    src="/assets/videos/hero-bubb.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className={styles.features__presenter}
-                  />
-                  <div
-                    style={{
-                      backgroundColor: "rgba(255,255,255,0.95)",
-                      color: "#101214",
-                      padding: "6px 12px",
-                      borderRadius: "9999px",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      fontSize: "12.5px",
-                      fontWeight: 600,
-                      boxShadow: "0 6px 16px rgba(0,0,0,0.18)",
-                    }}
-                  >
-                    <img
-                      src="/assets/avatars/jai-sm.jpg"
-                      alt="Jai"
-                      style={{
-                        width: "24px",
-                        height: "24px",
-                        borderRadius: "9999px",
-                        objectFit: "cover",
-                      }}
-                    />
-                    <span>Love this refactor!</span>
-                  </div>
-                </div>
-
-                <div className={styles.features__reactions}>
-                  {["😂", "😍", "😮", "🙌", "👍"].map((emoji) => (
-                    <button
-                      key={emoji}
-                      type="button"
-                      onClick={() => setSelectedReaction(emoji)}
-                      className={`${styles["features__reaction-btn"]} ${
-                        selectedReaction === emoji
-                          ? styles["features__reaction-btn--active"]
-                          : ""
-                      }`}
-                    >
-                      {emoji}
-                    </button>
-                  ))}
-                </div>
+              {/* Centered circular webcam bubble matching official Loom Engage block */}
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  pointerEvents: "none",
+                }}
+              >
+                <video
+                  src="/assets/videos/hero-bubb.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  style={{
+                    width: "42%",
+                    aspectRatio: "1 / 1",
+                    borderRadius: "9999px",
+                    objectFit: "cover",
+                    boxShadow: "0 18px 40px rgba(16, 18, 20, 0.24)",
+                  }}
+                />
               </div>
+              {/* White bottom timeline bar */}
+              <div
+                style={{
+                  position: "absolute",
+                  left: "7%",
+                  right: "7%",
+                  bottom: "5%",
+                  height: "14px",
+                  borderRadius: "9999px",
+                  backgroundColor: "rgba(255, 255, 255, 0.94)",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                }}
+              />
             </div>
           </div>
         </div>

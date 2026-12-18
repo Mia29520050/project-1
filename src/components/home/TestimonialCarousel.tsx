@@ -16,7 +16,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: "SevenSevenSix",
     logo: "/assets/logos/sevensevensix.svg",
     quote:
-      "Loom enables us to maximize our impact as a distributed company by helping us collaborate and share ideas more easily.",
+      "“‘Loom has been the light of my life since you showed me it.’ – I never tire of hearing this from folks. Not even an investor... yet.”",
     name: "Alexis Ohanian",
     role: "Founder, SevenSevenSix",
     avatar: "/assets/avatars/alexis.jpg",
@@ -25,7 +25,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: "HubSpot",
     logo: "/assets/logos/hubspot.svg",
     quote:
-      "Loom has been a game-changer for our remote culture. We can communicate complex ideas quickly without scheduling another meeting.",
+      "“Loom has been a game-changer for our remote culture. We can communicate complex ideas quickly without scheduling another meeting.”",
     name: "Katie Burke",
     role: "Chief People Officer, HubSpot",
     avatar: "/assets/avatars/katie.webp",
@@ -34,7 +34,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: "Pearson",
     logo: "/assets/logos/pearson.svg",
     quote:
-      "With Loom, our global teams stay aligned across time zones. Watching a two-minute video is infinitely clearer than reading a wall of text.",
+      "“With Loom, our global teams stay aligned across time zones. Watching a two-minute video is infinitely clearer than reading a wall of text.”",
     name: "Erica Goodell",
     role: "Customer Success, Pearson",
     avatar: "/assets/avatars/erica.jpg",
@@ -43,7 +43,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: "Typeform",
     logo: "/assets/logos/typeform.svg",
     quote:
-      "Async video lets our engineers and designers show their work in context, cutting review cycles in half.",
+      "“Async video lets our engineers and designers show their work in context, cutting review cycles in half.”",
     name: "David Okuinev",
     role: "Co-CEO, Typeform",
     avatar: "/assets/avatars/david.jpg",
@@ -52,7 +52,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: "HubSpot",
     logo: "/assets/logos/hubspot.svg",
     quote:
-      "Our marketing and product teams use Loom every single day to walk through campaign launches, analytics, and feedback.",
+      "“Our marketing and product teams use Loom every single day to walk through campaign launches, analytics, and feedback.”",
     name: "Kieran Flanagan",
     role: "VP of Marketing, HubSpot",
     avatar: "/assets/avatars/kieran.jpg",
@@ -61,7 +61,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: "MetaLab",
     logo: "/assets/logos/metalab.svg",
     quote:
-      "Clients love receiving personalized Loom walkthroughs of design milestones—it builds trust faster than any status email.",
+      "“Clients love receiving personalized Loom walkthroughs of design milestones—it builds trust faster than any status email.”",
     name: "Andrew Reynolds",
     role: "Design Lead, MetaLab",
     avatar: "/assets/avatars/andrew.webp",
@@ -75,19 +75,37 @@ export const TestimonialCarousel: React.FC = () => {
     setActiveIndex((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
   const next = () => setActiveIndex((i) => (i + 1) % TESTIMONIALS.length);
 
+  const prevItem =
+    TESTIMONIALS[(activeIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length];
   const current = TESTIMONIALS[activeIndex];
+  const nextItem = TESTIMONIALS[(activeIndex + 1) % TESTIMONIALS.length];
 
   return (
     <section className={styles.testimonials}>
-      <div className="loom-container">
-        <div className={styles.testimonials__card}>
+      <div className={styles.testimonials__viewport}>
+        <div
+          className={`${styles.testimonials__curtain} ${styles["testimonials__curtain--left"]}`}
+        />
+        <div
+          className={`${styles.testimonials__curtain} ${styles["testimonials__curtain--right"]}`}
+        />
+
+        {/* Left peeking card */}
+        <div className={styles.testimonials__peek} aria-hidden="true">
+          <blockquote className={styles.testimonials__quote}>
+            {prevItem.quote}
+          </blockquote>
+        </div>
+
+        {/* Active centered card */}
+        <figure className={styles.testimonials__card} style={{ margin: 0 }}>
           <button
             type="button"
             aria-label="Previous testimonial"
             onClick={prev}
             className={`${styles.testimonials__arrow} ${styles["testimonials__arrow--prev"]}`}
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={19} />
           </button>
 
           <button
@@ -96,7 +114,7 @@ export const TestimonialCarousel: React.FC = () => {
             onClick={next}
             className={`${styles.testimonials__arrow} ${styles["testimonials__arrow--next"]}`}
           >
-            <ArrowRight size={20} />
+            <ArrowRight size={19} />
           </button>
 
           <img
@@ -106,10 +124,10 @@ export const TestimonialCarousel: React.FC = () => {
           />
 
           <blockquote className={styles.testimonials__quote}>
-            “{current.quote}”
+            {current.quote}
           </blockquote>
 
-          <div className={styles.testimonials__author}>
+          <figcaption className={styles.testimonials__author}>
             <img
               src={current.avatar}
               alt={current.name}
@@ -123,21 +141,14 @@ export const TestimonialCarousel: React.FC = () => {
                 {current.role}
               </div>
             </div>
-          </div>
+          </figcaption>
+        </figure>
 
-          <div className={styles.testimonials__dots}>
-            {TESTIMONIALS.map((t, idx) => (
-              <button
-                key={t.name}
-                type="button"
-                aria-label={`Show testimonial from ${t.name}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`${styles.testimonials__dot} ${
-                  idx === activeIndex ? styles["testimonials__dot--active"] : ""
-                }`}
-              />
-            ))}
-          </div>
+        {/* Right peeking card */}
+        <div className={styles.testimonials__peek} aria-hidden="true">
+          <blockquote className={styles.testimonials__quote}>
+            {nextItem.quote}
+          </blockquote>
         </div>
       </div>
     </section>

@@ -63,9 +63,16 @@
     }
 
     &:hover {
-      transform: translateY(-3px);
-      background-color: #134fa8;
+      transform: translateY(-2px);
+      box-shadow: 0 0 38px rgba(255, 255, 255, 0.52);
     }
+  }
+
+  &__excerpt {
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
   }
 
   &__meta {

@@ -10,14 +10,67 @@
     padding-block: 56px;
   }
 
-  &__card {
+  &__viewport {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  &__curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 18%;
+    pointer-events: none;
+    z-index: 2;
+
+    @include tablet-down {
+      display: none;
+    }
+
+    &--left {
+      left: 0;
+      background: linear-gradient(90deg, #ffffff 15%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    &--right {
+      right: 0;
+      background: linear-gradient(270deg, #ffffff 15%, rgba(255, 255, 255, 0) 100%);
+    }
+  }
+
+  &__peek {
+    flex: 0 0 260px;
+    height: 360px;
     background-color: $color-blue-10;
     border-radius: $radius-plate;
-    padding: 64px 56px;
+    opacity: 0.55;
+    padding: 48px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+
+    @include tablet-down {
+      display: none;
+    }
+  }
+
+  &__card {
+    position: relative;
+    flex: 1 1 auto;
+    background-color: $color-blue-10;
+    border-radius: $radius-plate;
+    padding: 64px 72px;
     text-align: center;
-    max-width: 1008px;
-    margin-inline: auto;
+    max-width: 960px;
+    z-index: 3;
 
     @include mobile {
       padding: 40px 20px 64px;
@@ -29,8 +82,8 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     border-radius: $radius-full;
     background-color: $color-surface;
     color: $color-black;
@@ -46,7 +99,7 @@
     }
 
     &--prev {
-      left: -26px;
+      left: 24px;
 
       @include mobile {
         left: 14px;
@@ -57,7 +110,7 @@
     }
 
     &--next {
-      right: -26px;
+      right: 24px;
 
       @include mobile {
         right: 14px;
@@ -69,7 +122,7 @@
   }
 
   &__company-logo {
-    height: 32px;
+    height: 26px;
     width: auto;
     max-width: 180px;
     margin: 0 auto 24px;
@@ -79,8 +132,8 @@
   }
 
   &__quote {
-    margin: 0 auto 32px;
-    max-width: 780px;
+    margin: 0 auto 30px;
+    max-width: 680px;
     font-family: $font-display;
     font-size: $font-size-xs-heading;
     font-weight: 700;
@@ -95,8 +148,8 @@
   }
 
   &__avatar {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
     border-radius: $radius-full;
     object-fit: cover;
     box-shadow: 0 4px 12px rgba(16, 18, 20, 0.1);
@@ -108,32 +161,12 @@
 
   &__author-name {
     font-weight: 700;
-    font-size: 16px;
+    font-size: 15px;
     color: $color-black;
   }
 
   &__author-role {
-    font-size: 14px;
+    font-size: 13.5px;
     color: $color-text-muted;
-  }
-
-  &__dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 28px;
-  }
-
-  &__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: $radius-full;
-    background-color: rgba(24, 104, 219, 0.25);
-    transition: width 180ms ease, background-color 180ms ease;
-
-    &--active {
-      width: 24px;
-      background-color: $color-brand-bold;
-    }
   }
 }

@@ -33,8 +33,10 @@ export function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <AnnouncementBar />
-      <Navbar />
+      <div style={{ position: "sticky", top: 0, zIndex: 60 }}>
+        <AnnouncementBar />
+        <Navbar />
+      </div>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pricing" element={<PricingPage />} />

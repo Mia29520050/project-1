@@ -32,14 +32,31 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const [speedIndex, setSpeedIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(60);
   const [currentTime, setCurrentTime] = useState(0);
   const [showMenu, setShowMenu] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleVideoClick = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (!hasInteracted) {
+      vid.muted = false;
+      setIsMuted(false);
+      setHasInteracted(true);
+      if (vid.paused) {
+        vid.play().catch(() => {});
+        setIsPlaying(true);
+      }
+      return;
+    }
+    togglePlay();
+  };
 
   const togglePlay = () => {
     const vid = videoRef.current;
@@ -114,9 +131,12 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
         ref={videoRef}
         src={videoUrl}
         poster={posterUrl}
+        autoPlay
+        muted={isMuted}
+        loop
         playsInline
-        preload="metadata"
-        onClick={togglePlay}
+        preload="auto"
+        onClick={handleVideoClick}
         onTimeUpdate={() => {
           const vid = videoRef.current;
           if (!vid) return;
@@ -143,14 +163,19 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
         </div>
       </div>
 
-      {!isPlaying && (
+      {(!isPlaying || !hasInteracted) && (
         <button
           type="button"
-          aria-label="Play video (K)"
-          onClick={togglePlay}
+          aria-label={!hasInteracted ? "Unmute and play with sound" : "Play video (K)"}
+          onClick={handleVideoClick}
           className={styles["player__play-overlay"]}
+          title={!hasInteracted ? "Click for sound" : "Play"}
         >
-          <Play size={30} fill="#FFFFFF" style={{ marginLeft: "4px" }} />
+          {!hasInteracted ? (
+            <Volume2 size={30} color="#FFFFFF" />
+          ) : (
+            <Play size={30} fill="#FFFFFF" style={{ marginLeft: "4px" }} />
+          )}
         </button>
       )}
 
