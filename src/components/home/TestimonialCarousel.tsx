@@ -82,13 +82,14 @@ export const TestimonialCarousel: React.FC = () => {
 
   return (
     <section className={styles.testimonials}>
+      <div
+        className={`${styles.testimonials__curtain} ${styles["testimonials__curtain--left"]}`}
+      />
+      <div
+        className={`${styles.testimonials__curtain} ${styles["testimonials__curtain--right"]}`}
+      />
+
       <div className={styles.testimonials__viewport}>
-        <div
-          className={`${styles.testimonials__curtain} ${styles["testimonials__curtain--left"]}`}
-        />
-        <div
-          className={`${styles.testimonials__curtain} ${styles["testimonials__curtain--right"]}`}
-        />
 
         {/* Left peeking card */}
         <div className={styles.testimonials__peek} aria-hidden="true">

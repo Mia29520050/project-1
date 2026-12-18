@@ -25,7 +25,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 22%;
+    width: 24vw;
+    min-width: 220px;
     pointer-events: none;
     z-index: 4;
 
@@ -35,12 +36,12 @@
 
     &--left {
       left: 0;
-      background: linear-gradient(90deg, #ffffff 35%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(90deg, #ffffff 45%, rgba(255, 255, 255, 0) 100%);
     }
 
     &--right {
       right: 0;
-      background: linear-gradient(270deg, #ffffff 35%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(270deg, #ffffff 45%, rgba(255, 255, 255, 0) 100%);
     }
   }
 
@@ -55,6 +56,8 @@
     justify-content: center;
     overflow: hidden;
     user-select: none;
+    filter: blur(2px);
+    opacity: 0.65;
 
     @include tablet-down {
       display: none;
