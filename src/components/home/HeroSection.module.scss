@@ -13,9 +13,10 @@
   }
 
   &__title {
-    max-width: 820px;
+    max-width: 1120px;
     margin-inline: auto;
     color: $color-black;
+    font-size: clamp(2.25rem, 3.8vw, 3.75rem);
   }
 
   &__subtitle {

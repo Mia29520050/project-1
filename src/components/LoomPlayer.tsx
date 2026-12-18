@@ -17,6 +17,7 @@ interface LoomPlayerProps {
   posterUrl?: string;
   videoUrl?: string;
   aspectRatio?: string;
+  hideTopBar?: boolean;
 }
 
 const SPEEDS = [1, 1.2, 1.5, 2];
@@ -28,6 +29,7 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
   posterUrl = "/assets/home/hero-poster.jpg",
   videoUrl = "/assets/videos/hero.mp4",
   aspectRatio = "16 / 9",
+  hideTopBar = true,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -150,18 +152,20 @@ export const LoomPlayer: React.FC<LoomPlayerProps> = ({
         className={styles.player__video}
       />
 
-      <div className={styles.player__top}>
-        <div className={styles["player__title-chip"]}>
-          <span className={styles.player__avatar}>L</span>
-          <span>{title}</span>
-          <span className={styles.player__author}>· {author}</span>
-        </div>
+      {!hideTopBar && (
+        <div className={styles.player__top}>
+          <div className={styles["player__title-chip"]}>
+            <span className={styles.player__avatar}>L</span>
+            <span>{title}</span>
+            <span className={styles.player__author}>· {author}</span>
+          </div>
 
-        <div className={styles["player__duration-chip"]}>
-          <Sparkles size={13} />
-          <span>{durationLabel}</span>
+          <div className={styles["player__duration-chip"]}>
+            <Sparkles size={13} />
+            <span>{durationLabel}</span>
+          </div>
         </div>
-      </div>
+      )}
 
       {(!isPlaying || !hasInteracted) && (
         <button
