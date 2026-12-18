@@ -19,14 +19,16 @@ export const AgentsSection: React.FC = () => {
           </div>
 
           <div>
-            <span className={styles.agents__eyebrow}>New!</span>
-            <h2 className={`heading-xl ${styles.agents__title}`}>
+            <div style={{ fontSize: "20px", fontWeight: 700, marginBottom: "12px" }}>
+              New!
+            </div>
+            <h2 className={`heading-lg ${styles.agents__title}`}>
               Show it in Loom, ship with any agent
             </h2>
             <p className={styles.agents__body}>
-              Show, draw, and talk through any task. Record for agent captures
+              Show, draw, and talk through any task. <strong>Record for agent</strong> captures
               your screen, clicks, and URLs and packages them up into a rich
-              prompt, ready for any agent to run. Plus, new MCP tools bring the
+              prompt, ready for any agent to run. Plus, <strong>new MCP tools</strong> bring the
               prompt — and the full context of your Loom library — into your
               favorite AI tools.
             </p>

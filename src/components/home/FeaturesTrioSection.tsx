@@ -1,15 +1,35 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Scissors, Share2, MessageSquareHeart } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import styles from "./FeaturesTrioSection.module.scss";
+
+const INTEGRATION_APPS = [
+  { name: "Meet", bg: "#FFFFFF", label: "🎥" },
+  { name: "Drive", bg: "#FFFFFF", label: "△" },
+  { name: "Calendar", bg: "#FFFFFF", label: "31" },
+  { name: "Gmail", bg: "#FFFFFF", label: "M" },
+  { name: "Docs", bg: "#FFFFFF", label: "▤" },
+  { name: "Slack", bg: "#FFFFFF", label: "#" },
+  { name: "Salesforce", bg: "#FFFFFF", label: "☁" },
+  { name: "Figma", bg: "#FFFFFF", label: "❖" },
+  { name: "Jira", bg: "#FFFFFF", label: "»" },
+];
 
 export const FeaturesTrioSection: React.FC = () => {
   const [timelinePct, setTimelinePct] = useState(35);
+  const [sharePhase, setSharePhase] = useState<0 | 1 | 2>(2);
 
   useEffect(() => {
     const id = setInterval(() => {
       setTimelinePct((prev) => (prev >= 96 ? 8 : prev + 1.5));
     }, 120);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSharePhase((prev) => ((prev + 1) % 3) as 0 | 1 | 2);
+    }, 2600);
     return () => clearInterval(id);
   }, []);
 
@@ -28,14 +48,12 @@ export const FeaturesTrioSection: React.FC = () => {
           {/* 1. Edit */}
           <div className={styles.features__row}>
             <div>
-              <span className={styles["features__icon-box"]}>
-                <Scissors size={20} />
-              </span>
               <h3 className="heading-lg">Edit your videos like a pro</h3>
               <p className={styles.features__copy}>
-                Trim awkward pauses, stitch clips together, and remove filler
-                words automatically with AI—no video editing experience
-                required.
+                Loom’s intuitive editor lets you trim, stitch clips, add
+                eye-catching backgrounds, and even enhance your message with
+                text, arrows, and box overlays. The result? Engaging videos you
+                can deliver fast.
               </p>
               <Link to="/ai" className={styles.features__link}>
                 <span>Record now</span>
@@ -52,7 +70,7 @@ export const FeaturesTrioSection: React.FC = () => {
             </div>
           </div>
 
-          {/* 2. Share (ChatUnfurlAnimation: #eed7fc + #48245d) */}
+          {/* 2. Share (cycles: 3x3 integrations grid -> question -> Loom reply) */}
           <div
             className={`${styles.features__row} ${styles["features__row--reverse-mobile"]}`}
           >
@@ -61,67 +79,99 @@ export const FeaturesTrioSection: React.FC = () => {
               style={{
                 backgroundColor: "#eed7fc",
                 padding: "8.5%",
+                aspectRatio: "1 / 1",
                 display: "flex",
                 flexDirection: "column",
-                gap: "14px",
+                justifyContent: sharePhase === 0 ? "center" : "flex-start",
+                gap: "16px",
               }}
             >
-              {/* White right-aligned message bubble */}
-              <div
-                style={{
-                  alignSelf: "flex-end",
-                  backgroundColor: "#ffffff",
-                  color: "#bf63f3",
-                  padding: "12px 18px",
-                  borderRadius: "18px 18px 4px 18px",
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  boxShadow: "0 6px 18px rgba(72, 36, 93, 0.08)",
-                }}
-              >
-                Can you walk me through the Q4 roadmap?
-              </div>
-
-              {/* Dark violet reply bubble with unfurled Loom video */}
-              <div
-                style={{
-                  alignSelf: "flex-start",
-                  backgroundColor: "#48245d",
-                  color: "#ffffff",
-                  padding: "16px",
-                  borderRadius: "18px 18px 18px 4px",
-                  width: "100%",
-                  maxWidth: "360px",
-                  boxShadow: "0 12px 28px rgba(72, 36, 93, 0.22)",
-                }}
-              >
-                <div style={{ fontSize: "13.5px", marginBottom: "10px" }}>
-                  Sure thing! Here’s a quick Loom:{" "}
-                  <span style={{ color: "#c97cf4", textDecoration: "underline" }}>
-                    loom.com/share/q4-roadmap
-                  </span>
-                </div>
-                <img
-                  src="/assets/home/screen.webp"
-                  alt="Unfurled Loom screen recording"
+              {sharePhase === 0 ? (
+                <div
                   style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(3, 1fr)",
+                    gap: "20px",
+                    maxWidth: "300px",
+                    marginInline: "auto",
                     width: "100%",
-                    borderRadius: "12px",
-                    marginBottom: "10px",
                   }}
-                />
-                <img
-                  src="/assets/home/integrations.svg"
-                  alt="Loom integrations"
-                  style={{ width: "100%", height: "26px", objectFit: "contain" }}
-                />
-              </div>
+                >
+                  {INTEGRATION_APPS.map((app) => (
+                    <div
+                      key={app.name}
+                      title={app.name}
+                      style={{
+                        aspectRatio: "1 / 1",
+                        borderRadius: "9999px",
+                        backgroundColor: app.bg,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: "24px",
+                        fontWeight: 800,
+                        color: "#1868DB",
+                        boxShadow: "0 8px 20px rgba(72, 36, 93, 0.12)",
+                      }}
+                    >
+                      {app.label}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <div
+                    style={{
+                      alignSelf: "flex-end",
+                      backgroundColor: "#ffffff",
+                      color: "#bf63f3",
+                      padding: "14px 18px",
+                      borderRadius: "18px 18px 4px 18px",
+                      fontSize: "14px",
+                      fontWeight: 500,
+                      maxWidth: "300px",
+                      boxShadow: "0 6px 18px rgba(72, 36, 93, 0.08)",
+                    }}
+                  >
+                    Can you show me how to require two-factor authentication for
+                    my team?
+                  </div>
+
+                  {sharePhase === 2 && (
+                    <div
+                      style={{
+                        alignSelf: "flex-start",
+                        backgroundColor: "#48245d",
+                        color: "#ffffff",
+                        padding: "18px",
+                        borderRadius: "18px 18px 18px 4px",
+                        width: "100%",
+                        maxWidth: "340px",
+                        boxShadow: "0 12px 28px rgba(72, 36, 93, 0.22)",
+                      }}
+                    >
+                      <div style={{ fontSize: "13.5px", lineHeight: 1.45, marginBottom: "12px" }}>
+                        Of course! Here’s a short walkthrough of the steps
+                        you’ll need to take:{" "}
+                        <span style={{ color: "#c97cf4" }}>
+                          loom.com/share/28u2o923
+                        </span>
+                      </div>
+                      <img
+                        src="/assets/home/screen.webp"
+                        alt="Unfurled Loom screen recording"
+                        style={{
+                          width: "100%",
+                          borderRadius: "12px",
+                        }}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
             </div>
 
             <div>
-              <span className={styles["features__icon-box"]}>
-                <Share2 size={20} />
-              </span>
               <h3 className="heading-lg">
                 Share or embed video anywhere you work
               </h3>
@@ -139,13 +189,12 @@ export const FeaturesTrioSection: React.FC = () => {
           {/* 3. Engage */}
           <div className={styles.features__row}>
             <div>
-              <span className={styles["features__icon-box"]}>
-                <MessageSquareHeart size={20} />
-              </span>
               <h3 className="heading-lg">Engage and connect with video</h3>
               <p className={styles.features__copy}>
-                Collaborate with timestamped comments, emoji reactions, and
-                accurate transcripts and captions in 50+ languages.
+                Easily collaborate by adding emojis, comments, tasks and CTAs to
+                your video message. Empower remote teams to communicate better
+                across timezones using transcripts and captions in 50+
+                languages.
               </p>
               <Link to="/customers" className={styles.features__link}>
                 <span>Connect over video</span>
@@ -171,7 +220,6 @@ export const FeaturesTrioSection: React.FC = () => {
                   pointerEvents: "none",
                 }}
               />
-              {/* Centered circular webcam bubble matching official Loom Engage block */}
               <div
                 style={{
                   position: "absolute",
@@ -197,7 +245,7 @@ export const FeaturesTrioSection: React.FC = () => {
                   }}
                 />
               </div>
-              {/* Animated timeline + reaction & comment bubbles */}
+
               {showThumb && (
                 <div
                   style={{
@@ -290,7 +338,6 @@ export const FeaturesTrioSection: React.FC = () => {
                 </div>
               )}
 
-              {/* Animated green + white timeline bar */}
               <div
                 style={{
                   position: "absolute",
