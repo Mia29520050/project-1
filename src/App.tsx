@@ -31,7 +31,7 @@ const ScrollToTop: React.FC = () => {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <div style={{ position: "sticky", top: 0, zIndex: 60 }}>
         <AnnouncementBar />

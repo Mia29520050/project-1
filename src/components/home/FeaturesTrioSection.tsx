@@ -51,7 +51,7 @@ export const FeaturesTrioSection: React.FC = () => {
 
             <div className={styles.features__media}>
               <img
-                src="/assets/home/edit-visual.jpg"
+                src={`${import.meta.env.BASE_URL}assets/home/edit-visual.jpg`}
                 alt="Edit your videos like a pro in Loom"
                 style={{ width: "100%", height: "auto", display: "block" }}
               />
@@ -76,7 +76,7 @@ export const FeaturesTrioSection: React.FC = () => {
             >
               {sharePhase === 0 ? (
                 <img
-                  src="/assets/home/integrations.svg"
+                  src={`${import.meta.env.BASE_URL}assets/home/integrations.svg`}
                   alt="Loom integrations with Google Workspace, Slack, Salesforce, Figma, and Jira"
                   style={{
                     width: "84%",
@@ -152,7 +152,7 @@ export const FeaturesTrioSection: React.FC = () => {
                       </div>
                       <div style={{ position: "relative", borderRadius: "12px", overflow: "hidden" }}>
                         <img
-                          src="/assets/home/screen.webp"
+                          src={`${import.meta.env.BASE_URL}assets/home/screen.webp`}
                           alt="Unfurled Loom screen recording"
                           style={{
                             width: "100%",
@@ -160,7 +160,7 @@ export const FeaturesTrioSection: React.FC = () => {
                           }}
                         />
                         <video
-                          src="/assets/videos/ayana-sm.mp4"
+                          src={`${import.meta.env.BASE_URL}assets/videos/ayana-sm.mp4`}
                           autoPlay
                           muted
                           loop
@@ -237,7 +237,7 @@ export const FeaturesTrioSection: React.FC = () => {
               style={{ aspectRatio: "1 / 1", position: "relative" }}
             >
               <img
-                src="/assets/home/vscode.webp"
+                src={`${import.meta.env.BASE_URL}assets/home/vscode.webp`}
                 alt="Code walkthrough with Loom"
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
@@ -261,7 +261,7 @@ export const FeaturesTrioSection: React.FC = () => {
                 }}
               >
                 <video
-                  src="/assets/videos/hero-bubb.mp4"
+                  src={`${import.meta.env.BASE_URL}assets/videos/hero-bubb.mp4`}
                   autoPlay
                   muted
                   loop
@@ -309,7 +309,7 @@ export const FeaturesTrioSection: React.FC = () => {
                   }}
                 >
                   <img
-                    src="/assets/avatars/jai-sm.jpg"
+                    src={`${import.meta.env.BASE_URL}assets/avatars/jai-sm.jpg`}
                     alt="Jai"
                     style={{ width: "36px", height: "36px", borderRadius: "9999px", objectFit: "cover" }}
                   />
@@ -348,7 +348,7 @@ export const FeaturesTrioSection: React.FC = () => {
                   }}
                 >
                   <img
-                    src="/assets/avatars/jai-sm.jpg"
+                    src={`${import.meta.env.BASE_URL}assets/avatars/jai-sm.jpg`}
                     alt="Jai"
                     style={{ width: "36px", height: "36px", borderRadius: "9999px", objectFit: "cover" }}
                   />

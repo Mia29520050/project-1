@@ -9,28 +9,28 @@ const USE_CASES = [
     description: "Personalize your pitch with video outreach to close more deals.",
     mod: "use-cases__card--sales",
     to: "/use-case/sales",
-    img: "/assets/home/uc-sales.png",
+    img: `${import.meta.env.BASE_URL}assets/home/uc-sales.png`,
   },
   {
     title: "Engineering",
     description: "Add visual context to your code to accelerate your sprints.",
     mod: "use-cases__card--eng",
     to: "/use-case/engineering",
-    img: "/assets/home/uc-eng.jpg",
+    img: `${import.meta.env.BASE_URL}assets/home/uc-eng.jpg`,
   },
   {
     title: "Customer support",
     description: "Troubleshoot over video to reach resolutions faster.",
     mod: "use-cases__card--support",
     to: "/use-case/support",
-    img: "/assets/home/uc-support.png",
+    img: `${import.meta.env.BASE_URL}assets/home/uc-support.png`,
   },
   {
     title: "Design",
     description: "Share ideas and provide feedback over video to enhance designs.",
     mod: "use-cases__card--design",
     to: "/use-case/design",
-    img: "/assets/home/uc-design.png",
+    img: `${import.meta.env.BASE_URL}assets/home/uc-design.png`,
   },
 ];
 

@@ -14,7 +14,7 @@ export const AgentsSection: React.FC = () => {
         <div className={`loom-container ${styles.agents__grid}`}>
           <div>
             <img
-              src="/assets/home/agents-visual.png"
+              src={`${import.meta.env.BASE_URL}assets/home/agents-visual.png`}
               alt="Record for agent and MCP tools in Loom"
               style={{
                 width: "100%",

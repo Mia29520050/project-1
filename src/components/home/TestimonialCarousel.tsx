@@ -14,57 +14,57 @@ interface Testimonial {
 const TESTIMONIALS: Testimonial[] = [
   {
     company: "SevenSevenSix",
-    logo: "/assets/logos/sevensevensix.svg",
+    logo: `${import.meta.env.BASE_URL}assets/logos/sevensevensix.svg`,
     quote:
       "“‘Loom has been the light of my life since you showed me it.’ – I never tire of hearing this from folks. Not even an investor... yet.”",
     name: "Alexis Ohanian",
     role: "Founder, SevenSevenSix",
-    avatar: "/assets/avatars/alexis.jpg",
+    avatar: `${import.meta.env.BASE_URL}assets/avatars/alexis.jpg`,
   },
   {
     company: "HubSpot",
-    logo: "/assets/logos/hubspot.svg",
+    logo: `${import.meta.env.BASE_URL}assets/logos/hubspot.svg`,
     quote:
       "“Loom has been a game-changer for our remote culture. We can communicate complex ideas quickly without scheduling another meeting.”",
     name: "Katie Burke",
     role: "Chief People Officer, HubSpot",
-    avatar: "/assets/avatars/katie.webp",
+    avatar: `${import.meta.env.BASE_URL}assets/avatars/katie.webp`,
   },
   {
     company: "Pearson",
-    logo: "/assets/logos/pearson.svg",
+    logo: `${import.meta.env.BASE_URL}assets/logos/pearson.svg`,
     quote:
       "“With Loom, our global teams stay aligned across time zones. Watching a two-minute video is infinitely clearer than reading a wall of text.”",
     name: "Erica Goodell",
     role: "Customer Success, Pearson",
-    avatar: "/assets/avatars/erica.jpg",
+    avatar: `${import.meta.env.BASE_URL}assets/avatars/erica.jpg`,
   },
   {
     company: "Typeform",
-    logo: "/assets/logos/typeform.svg",
+    logo: `${import.meta.env.BASE_URL}assets/logos/typeform.svg`,
     quote:
       "“Async video lets our engineers and designers show their work in context, cutting review cycles in half.”",
     name: "David Okuinev",
     role: "Co-CEO, Typeform",
-    avatar: "/assets/avatars/david.jpg",
+    avatar: `${import.meta.env.BASE_URL}assets/avatars/david.jpg`,
   },
   {
     company: "HubSpot",
-    logo: "/assets/logos/hubspot.svg",
+    logo: `${import.meta.env.BASE_URL}assets/logos/hubspot.svg`,
     quote:
       "“Our marketing and product teams use Loom every single day to walk through campaign launches, analytics, and feedback.”",
     name: "Kieran Flanagan",
     role: "VP of Marketing, HubSpot",
-    avatar: "/assets/avatars/kieran.jpg",
+    avatar: `${import.meta.env.BASE_URL}assets/avatars/kieran.jpg`,
   },
   {
     company: "MetaLab",
-    logo: "/assets/logos/metalab.svg",
+    logo: `${import.meta.env.BASE_URL}assets/logos/metalab.svg`,
     quote:
       "“Clients love receiving personalized Loom walkthroughs of design milestones—it builds trust faster than any status email.”",
     name: "Andrew Reynolds",
     role: "Design Lead, MetaLab",
-    avatar: "/assets/avatars/andrew.webp",
+    avatar: `${import.meta.env.BASE_URL}assets/avatars/andrew.webp`,
   },
 ];
 

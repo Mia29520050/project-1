@@ -99,7 +99,7 @@ export const RecordingMockup: React.FC = () => {
             <div className={styles["mockup__center-overlay"]}>
               <div className={styles.mockup__bubble}>
                 <video
-                  src="/assets/videos/angelina.mp4"
+                  src={`${import.meta.env.BASE_URL}assets/videos/angelina.mp4`}
                   autoPlay
                   muted
                   loop

@@ -8,38 +8,38 @@ interface LogoItem {
 }
 
 const ROW_1: LogoItem[] = [
-  { name: "Braze", src: "/assets/logos/braze.svg" },
-  { name: "Gtmhub", src: "/assets/logos/gtmhub.svg" },
-  { name: "Greenhouse", src: "/assets/logos/greenhouse.svg" },
-  { name: "Brex", src: "/assets/logos/brex.svg" },
-  { name: "FabFitFun", src: "/assets/logos/fabfitfun.svg" },
-  { name: "HubSpot", src: "/assets/logos/hubspot.svg" },
-  { name: "Lacoste", src: "/assets/logos/lacoste.svg" },
-  { name: "Postclick", src: "/assets/logos/postclick.svg" },
-  { name: "LaunchDarkly", src: "/assets/logos/launchdarkly.png" },
-  { name: "Remote", src: "/assets/logos/remote.svg" },
-  { name: "MetaLab", src: "/assets/logos/metalab.svg" },
-  { name: "Atlassian", src: "/assets/logos/atlassian.svg" },
-  { name: "Juniper", src: "/assets/logos/juniper.svg" },
+  { name: "Braze", src: `${import.meta.env.BASE_URL}assets/logos/braze.svg` },
+  { name: "Gtmhub", src: `${import.meta.env.BASE_URL}assets/logos/gtmhub.svg` },
+  { name: "Greenhouse", src: `${import.meta.env.BASE_URL}assets/logos/greenhouse.svg` },
+  { name: "Brex", src: `${import.meta.env.BASE_URL}assets/logos/brex.svg` },
+  { name: "FabFitFun", src: `${import.meta.env.BASE_URL}assets/logos/fabfitfun.svg` },
+  { name: "HubSpot", src: `${import.meta.env.BASE_URL}assets/logos/hubspot.svg` },
+  { name: "Lacoste", src: `${import.meta.env.BASE_URL}assets/logos/lacoste.svg` },
+  { name: "Postclick", src: `${import.meta.env.BASE_URL}assets/logos/postclick.svg` },
+  { name: "LaunchDarkly", src: `${import.meta.env.BASE_URL}assets/logos/launchdarkly.png` },
+  { name: "Remote", src: `${import.meta.env.BASE_URL}assets/logos/remote.svg` },
+  { name: "MetaLab", src: `${import.meta.env.BASE_URL}assets/logos/metalab.svg` },
+  { name: "Atlassian", src: `${import.meta.env.BASE_URL}assets/logos/atlassian.svg` },
+  { name: "Juniper", src: `${import.meta.env.BASE_URL}assets/logos/juniper.svg` },
 ];
 
 const ROW_2: LogoItem[] = [
-  { name: "Ford", src: "/assets/logos/ford.svg" },
-  { name: "Mercedes-Benz", src: "/assets/logos/mercedes.svg" },
-  { name: "Tesla", src: "/assets/logos/tesla.svg" },
-  { name: "Volvo", src: "/assets/logos/volvo.svg" },
-  { name: "Goldman Sachs", src: "/assets/logos/goldman.svg" },
-  { name: "Asana", src: "/assets/logos/asana.svg" },
+  { name: "Ford", src: `${import.meta.env.BASE_URL}assets/logos/ford.svg` },
+  { name: "Mercedes-Benz", src: `${import.meta.env.BASE_URL}assets/logos/mercedes.svg` },
+  { name: "Tesla", src: `${import.meta.env.BASE_URL}assets/logos/tesla.svg` },
+  { name: "Volvo", src: `${import.meta.env.BASE_URL}assets/logos/volvo.svg` },
+  { name: "Goldman Sachs", src: `${import.meta.env.BASE_URL}assets/logos/goldman.svg` },
+  { name: "Asana", src: `${import.meta.env.BASE_URL}assets/logos/asana.svg` },
 ];
 
 const ROW_3: LogoItem[] = [
-  { name: "Wayfair", src: "/assets/logos/wayfair.svg" },
-  { name: "Walmart", src: "/assets/logos/walmart.svg" },
-  { name: "Gap", src: "/assets/logos/gap.svg" },
-  { name: "Nordstrom", src: "/assets/logos/nordstrom.svg" },
-  { name: "Disney", src: "/assets/logos/disney.svg" },
-  { name: "Ticketmaster", src: "/assets/logos/ticketmaster.svg" },
-  { name: "A+E Networks", src: "/assets/logos/ae.svg" },
+  { name: "Wayfair", src: `${import.meta.env.BASE_URL}assets/logos/wayfair.svg` },
+  { name: "Walmart", src: `${import.meta.env.BASE_URL}assets/logos/walmart.svg` },
+  { name: "Gap", src: `${import.meta.env.BASE_URL}assets/logos/gap.svg` },
+  { name: "Nordstrom", src: `${import.meta.env.BASE_URL}assets/logos/nordstrom.svg` },
+  { name: "Disney", src: `${import.meta.env.BASE_URL}assets/logos/disney.svg` },
+  { name: "Ticketmaster", src: `${import.meta.env.BASE_URL}assets/logos/ticketmaster.svg` },
+  { name: "A+E Networks", src: `${import.meta.env.BASE_URL}assets/logos/ae.svg` },
 ];
 
 const MarqueeRow: React.FC<{ items: LogoItem[]; speed: "slow" | "medium" | "calm" }> = ({

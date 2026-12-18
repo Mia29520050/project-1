@@ -31,7 +31,7 @@ export const EnterpriseShowcaseSection: React.FC = () => {
             style={{ position: "relative", border: "none", boxShadow: "none" }}
           >
             <img
-              src="/assets/home/glow.webp"
+              src={`${import.meta.env.BASE_URL}assets/home/glow.webp`}
               alt=""
               aria-hidden="true"
               style={{
@@ -45,12 +45,12 @@ export const EnterpriseShowcaseSection: React.FC = () => {
               }}
             />
             <img
-              src="/assets/home/enterprise.webp"
+              src={`${import.meta.env.BASE_URL}assets/home/enterprise.webp`}
               alt="Loom for Enterprise Results Overview"
               style={{ position: "relative", width: "100%", display: "block" }}
             />
             <video
-              src="/assets/videos/angelina.mp4"
+              src={`${import.meta.env.BASE_URL}assets/videos/angelina.mp4`}
               autoPlay
               muted
               loop
