@@ -1,19 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import styles from "./FeaturesTrioSection.module.scss";
-
-const INTEGRATION_APPS = [
-  { name: "Meet", bg: "#FFFFFF", label: "🎥" },
-  { name: "Drive", bg: "#FFFFFF", label: "△" },
-  { name: "Calendar", bg: "#FFFFFF", label: "31" },
-  { name: "Gmail", bg: "#FFFFFF", label: "M" },
-  { name: "Docs", bg: "#FFFFFF", label: "▤" },
-  { name: "Slack", bg: "#FFFFFF", label: "#" },
-  { name: "Salesforce", bg: "#FFFFFF", label: "☁" },
-  { name: "Figma", bg: "#FFFFFF", label: "❖" },
-  { name: "Jira", bg: "#FFFFFF", label: "»" },
-];
 
 export const FeaturesTrioSection: React.FC = () => {
   const [timelinePct, setTimelinePct] = useState(35);
@@ -87,69 +75,74 @@ export const FeaturesTrioSection: React.FC = () => {
               }}
             >
               {sharePhase === 0 ? (
-                <div
+                <img
+                  src="/assets/home/integrations.svg"
+                  alt="Loom integrations with Google Workspace, Slack, Salesforce, Figma, and Jira"
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(3, 1fr)",
-                    gap: "20px",
-                    maxWidth: "300px",
+                    width: "84%",
+                    height: "auto",
                     marginInline: "auto",
-                    width: "100%",
+                    display: "block",
                   }}
-                >
-                  {INTEGRATION_APPS.map((app) => (
-                    <div
-                      key={app.name}
-                      title={app.name}
-                      style={{
-                        aspectRatio: "1 / 1",
-                        borderRadius: "9999px",
-                        backgroundColor: app.bg,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "24px",
-                        fontWeight: 800,
-                        color: "#1868DB",
-                        boxShadow: "0 8px 20px rgba(72, 36, 93, 0.12)",
-                      }}
-                    >
-                      {app.label}
-                    </div>
-                  ))}
-                </div>
+                />
               ) : (
                 <>
                   <div
                     style={{
+                      position: "relative",
                       alignSelf: "flex-end",
                       backgroundColor: "#ffffff",
                       color: "#bf63f3",
-                      padding: "14px 18px",
-                      borderRadius: "18px 18px 4px 18px",
-                      fontSize: "14px",
+                      padding: "16px 20px",
+                      borderRadius: "16px",
+                      fontSize: "14.5px",
                       fontWeight: 500,
-                      maxWidth: "300px",
-                      boxShadow: "0 6px 18px rgba(72, 36, 93, 0.08)",
+                      maxWidth: "320px",
+                      boxShadow: "0 8px 24px rgba(72, 36, 93, 0.1)",
                     }}
                   >
                     Can you show me how to require two-factor authentication for
                     my team?
+                    <span
+                      style={{
+                        position: "absolute",
+                        right: "-8px",
+                        top: "24px",
+                        width: 0,
+                        height: 0,
+                        borderTop: "8px solid transparent",
+                        borderBottom: "8px solid transparent",
+                        borderLeft: "9px solid #ffffff",
+                      }}
+                    />
                   </div>
 
                   {sharePhase === 2 && (
                     <div
                       style={{
+                        position: "relative",
                         alignSelf: "flex-start",
                         backgroundColor: "#48245d",
                         color: "#ffffff",
                         padding: "18px",
-                        borderRadius: "18px 18px 18px 4px",
+                        borderRadius: "16px",
                         width: "100%",
                         maxWidth: "340px",
-                        boxShadow: "0 12px 28px rgba(72, 36, 93, 0.22)",
+                        boxShadow: "0 14px 32px rgba(72, 36, 93, 0.24)",
                       }}
                     >
+                      <span
+                        style={{
+                          position: "absolute",
+                          left: "-8px",
+                          top: "28px",
+                          width: 0,
+                          height: 0,
+                          borderTop: "8px solid transparent",
+                          borderBottom: "8px solid transparent",
+                          borderRight: "9px solid #48245d",
+                        }}
+                      />
                       <div style={{ fontSize: "13.5px", lineHeight: 1.45, marginBottom: "12px" }}>
                         Of course! Here’s a short walkthrough of the steps
                         you’ll need to take:{" "}
@@ -157,14 +150,51 @@ export const FeaturesTrioSection: React.FC = () => {
                           loom.com/share/28u2o923
                         </span>
                       </div>
-                      <img
-                        src="/assets/home/screen.webp"
-                        alt="Unfurled Loom screen recording"
-                        style={{
-                          width: "100%",
-                          borderRadius: "12px",
-                        }}
-                      />
+                      <div style={{ position: "relative", borderRadius: "12px", overflow: "hidden" }}>
+                        <img
+                          src="/assets/home/screen.webp"
+                          alt="Unfurled Loom screen recording"
+                          style={{
+                            width: "100%",
+                            display: "block",
+                          }}
+                        />
+                        <video
+                          src="/assets/videos/ayana-sm.mp4"
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          style={{
+                            position: "absolute",
+                            left: "10px",
+                            bottom: "10px",
+                            width: "68px",
+                            height: "68px",
+                            borderRadius: "9999px",
+                            objectFit: "cover",
+                            boxShadow: "0 6px 16px rgba(0,0,0,0.3)",
+                          }}
+                        />
+                        <span
+                          style={{
+                            position: "absolute",
+                            left: "50%",
+                            top: "50%",
+                            transform: "translate(-50%, -50%)",
+                            width: "52px",
+                            height: "52px",
+                            borderRadius: "9999px",
+                            backgroundColor: "rgba(30, 31, 33, 0.65)",
+                            color: "#FFFFFF",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          <Play size={22} fill="#FFFFFF" style={{ marginLeft: "3px" }} />
+                        </span>
+                      </div>
                     </div>
                   )}
                 </>
