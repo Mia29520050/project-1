@@ -38,11 +38,12 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    transition: transform 160ms ease, box-shadow 160ms ease;
+    transition: transform 0.1s cubic-bezier(0.4, 0, 1, 1),
+      filter 0.1s cubic-bezier(0.4, 0, 1, 1);
 
     &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 32px rgba(17, 18, 20, 0.08);
+      transform: translateY(-0.0625rem) scale(1.01);
+      filter: drop-shadow(0 0.125em 1.25em #f0f1f2);
     }
 
     &--sales {

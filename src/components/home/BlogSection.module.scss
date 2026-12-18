@@ -56,15 +56,16 @@
     justify-content: space-between;
     min-height: 240px;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    transition: transform 160ms ease, background-color 160ms ease;
+    transition: transform 0.1s cubic-bezier(0.4, 0, 1, 1),
+      filter 0.1s cubic-bezier(0.4, 0, 1, 1);
 
     @include mobile {
       padding: 32px 24px;
     }
 
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 38px rgba(255, 255, 255, 0.52);
+      transform: translateY(-0.0625rem) scale(1.01);
+      filter: drop-shadow(0 0.125em 1.25em #f0f1f2);
     }
   }
 

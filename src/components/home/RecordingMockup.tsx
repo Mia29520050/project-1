@@ -4,18 +4,19 @@ import { Pause, Play, Square, Trash2 } from "lucide-react";
 import styles from "./RecordingMockup.module.scss";
 
 const SLOTS = [
-  { time: "8AM", event: null },
-  { time: "9AM", event: { title: "Focus Work", tall: true } },
-  { time: "10AM", event: null },
-  { time: "11AM", event: { title: "1:1 with Dereje", tall: false } },
-  { time: "Noon", event: null },
-  { time: "1PM", event: { title: "1:1 with Sonya", tall: false } },
-  { time: "2PM", event: null },
+  { time: "8AM", event: { title: "Results Report", tall: false, fade: "fade2" } },
+  { time: "9AM", event: { title: "Focus Work", tall: true, fade: "" } },
+  { time: "10AM", event: { title: "Q4 Campaign Results", tall: false, fade: "fade3" } },
+  { time: "11AM", event: { title: "1:1 with Dereje", tall: false, fade: "" } },
+  { time: "Noon", event: { title: "Project Review", tall: false, fade: "fade4" } },
+  { time: "1PM", event: { title: "1:1 with Sonya", tall: false, fade: "" } },
+  { time: "2PM", event: { title: "Quarterly Budget Meeting", tall: false, fade: "fade5" } },
 ];
 
 export const RecordingMockup: React.FC = () => {
   const [seconds, setSeconds] = useState(35);
   const [isPaused, setIsPaused] = useState(false);
+  const [isCancelled, setIsCancelled] = useState(false);
   const [showResumeTooltip, setShowResumeTooltip] = useState(false);
 
   useEffect(() => {
@@ -81,6 +82,10 @@ export const RecordingMockup: React.FC = () => {
                       <div
                         className={`${styles.mockup__event} ${
                           slot.event.tall ? styles["mockup__event--tall"] : ""
+                        } ${
+                          slot.event.fade
+                            ? styles[`mockup__event--${slot.event.fade}`]
+                            : ""
                         }`}
                       >
                         {slot.event.title}
@@ -103,7 +108,11 @@ export const RecordingMockup: React.FC = () => {
                 />
               </div>
 
-              <div className={styles.mockup__toolbar}>
+              <div
+                className={`${styles.mockup__toolbar} ${
+                  isCancelled ? styles["mockup__toolbar--cancelled"] : ""
+                }`}
+              >
                 <button
                   type="button"
                   aria-label="Stop and restart timer"
@@ -146,9 +155,14 @@ export const RecordingMockup: React.FC = () => {
                   type="button"
                   aria-label="Cancel recording"
                   onClick={() => {
+                    setIsCancelled(true);
                     setIsPaused(true);
-                    setShowResumeTooltip(true);
-                    setSeconds(35);
+                    setTimeout(() => {
+                      setIsCancelled(false);
+                      setIsPaused(false);
+                      setShowResumeTooltip(false);
+                      setSeconds(0);
+                    }, 900);
                   }}
                   className={styles["mockup__cancel-btn"]}
                 >

@@ -41,7 +41,7 @@ export const EnterpriseShowcaseSection: React.FC = () => {
                 height: "100%",
                 objectFit: "cover",
                 pointerEvents: "none",
-                animation: "glow-breathe 6s ease-in-out infinite",
+                animation: "enterprise-glow 14s infinite",
               }}
             />
             <img
