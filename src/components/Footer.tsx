@@ -128,24 +128,21 @@ export const Footer: React.FC = () => {
           <div className={`loom-container ${styles.footer__bottom}`}>
             <div className={styles["footer__socials-wrap"]}>
               <div className={styles.footer__socials}>
-                {[
-                  { label: "X", text: "𝕏", href: "https://twitter.com/loom" },
-                  { label: "LinkedIn", text: "in", href: "https://www.linkedin.com/company/useloom" },
-                  { label: "YouTube", text: "▶", href: "https://www.youtube.com/channel/UCnqj2rfVX8V0t377WcOjYoA" },
-                  { label: "Instagram", text: "◎", href: "https://www.instagram.com/use_loom/" },
-                  { label: "TikTok", text: "♪", href: "https://www.tiktok.com/@useloom" },
-                ].map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className={styles["footer__social-btn"]}
-                  >
-                    {social.text}
-                  </a>
-                ))}
+                <a href="https://twitter.com/loom" target="_blank" rel="noopener noreferrer" aria-label="X" className={styles["footer__social-btn"]}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.37 8.59 8.59 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.15 4.9a4.28 4.28 0 0 0 1.32 5.71 4.24 4.24 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.27 4.27 0 0 1-1.93.07 4.29 4.29 0 0 0 4 2.97A8.59 8.59 0 0 1 2 19.54a12.13 12.13 0 0 0 6.56 1.92c7.88 0 12.2-6.53 12.2-12.2 0-.19 0-.37-.01-.56A8.72 8.72 0 0 0 22.46 6z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/useloom" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={styles["footer__social-btn"]}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.36 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/channel/UCnqj2rfVX8V0t377WcOjYoA" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={styles["footer__social-btn"]}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.77 2 12 2 12s0 3.23.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.23 22 12 22 12s0-3.23-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/use_loom/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={styles["footer__social-btn"]}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@useloom" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className={styles["footer__social-btn"]}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.74a4.85 4.85 0 0 1-1.01-.05z"/></svg>
+                </a>
               </div>
               <Link to="/enterprise#security" className={styles.footer__legal}>
                 Loom Terms &amp; Policies

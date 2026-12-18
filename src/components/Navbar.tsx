@@ -209,13 +209,8 @@ export const Navbar: React.FC = () => {
                   <span className={styles["navbar__dropdown-icon"]}>
                     {item.icon}
                   </span>
-                  <span>
-                    <span className={styles["navbar__dropdown-title"]}>
-                      {item.label}
-                    </span>
-                    <span className={styles["navbar__dropdown-desc"]}>
-                      {item.description}
-                    </span>
+                  <span className={styles["navbar__dropdown-title"]}>
+                    {item.label}
                   </span>
                 </>
               );

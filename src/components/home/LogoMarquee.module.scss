@@ -55,12 +55,16 @@
     width: max-content;
     will-change: transform;
 
-    &--left {
-      animation: marquee-left 68s linear infinite;
+    &--slow {
+      animation: marquee-left 90s linear infinite;
     }
 
-    &--right {
-      animation: marquee-right 42s linear infinite;
+    &--medium {
+      animation: marquee-left 78s linear infinite;
+    }
+
+    &--calm {
+      animation: marquee-left 100s linear infinite;
     }
   }
 

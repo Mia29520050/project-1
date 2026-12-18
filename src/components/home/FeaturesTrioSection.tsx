@@ -1,9 +1,21 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Scissors, Share2, MessageSquareHeart } from "lucide-react";
 import styles from "./FeaturesTrioSection.module.scss";
 
 export const FeaturesTrioSection: React.FC = () => {
+  const [timelinePct, setTimelinePct] = useState(35);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setTimelinePct((prev) => (prev >= 96 ? 8 : prev + 1.5));
+    }, 120);
+    return () => clearInterval(id);
+  }, []);
+
+  const showThumb = timelinePct >= 14 && timelinePct < 36;
+  const showGreatPoint = timelinePct >= 36 && timelinePct < 66;
+  const showLoveThis = timelinePct >= 66;
 
   return (
     <section className={styles.features}>
@@ -185,19 +197,123 @@ export const FeaturesTrioSection: React.FC = () => {
                   }}
                 />
               </div>
-              {/* White bottom timeline bar */}
+              {/* Animated timeline + reaction & comment bubbles */}
+              {showThumb && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "16%",
+                    bottom: "12%",
+                    fontSize: "34px",
+                    filter: "drop-shadow(0 6px 12px rgba(0,0,0,0.18))",
+                  }}
+                >
+                  👍
+                </div>
+              )}
+
+              {showGreatPoint && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "30%",
+                    bottom: "13%",
+                    backgroundColor: "#82b536",
+                    color: "#101214",
+                    padding: "8px 18px 8px 10px",
+                    borderRadius: "9999px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontWeight: 600,
+                    fontSize: "15px",
+                    boxShadow: "0 10px 24px rgba(16,18,20,0.18)",
+                  }}
+                >
+                  <img
+                    src="/assets/avatars/jai-sm.jpg"
+                    alt="Jai"
+                    style={{ width: "36px", height: "36px", borderRadius: "9999px", objectFit: "cover" }}
+                  />
+                  <span>Great point!</span>
+                  <span
+                    style={{
+                      position: "absolute",
+                      bottom: "-7px",
+                      left: "46%",
+                      width: 0,
+                      height: 0,
+                      borderLeft: "8px solid transparent",
+                      borderRight: "8px solid transparent",
+                      borderTop: "8px solid #82b536",
+                    }}
+                  />
+                </div>
+              )}
+
+              {showLoveThis && (
+                <div
+                  style={{
+                    position: "absolute",
+                    right: "8%",
+                    bottom: "13%",
+                    backgroundColor: "#82b536",
+                    color: "#101214",
+                    padding: "8px 18px 8px 10px",
+                    borderRadius: "9999px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    fontWeight: 600,
+                    fontSize: "15px",
+                    boxShadow: "0 10px 24px rgba(16,18,20,0.18)",
+                  }}
+                >
+                  <img
+                    src="/assets/avatars/jai-sm.jpg"
+                    alt="Jai"
+                    style={{ width: "36px", height: "36px", borderRadius: "9999px", objectFit: "cover" }}
+                  />
+                  <span>Yes! Really love this</span>
+                  <span
+                    style={{
+                      position: "absolute",
+                      bottom: "-7px",
+                      left: "48%",
+                      width: 0,
+                      height: 0,
+                      borderLeft: "8px solid transparent",
+                      borderRight: "8px solid transparent",
+                      borderTop: "8px solid #82b536",
+                    }}
+                  />
+                </div>
+              )}
+
+              {/* Animated green + white timeline bar */}
               <div
                 style={{
                   position: "absolute",
-                  left: "7%",
-                  right: "7%",
+                  left: "6%",
+                  right: "6%",
                   bottom: "5%",
                   height: "14px",
                   borderRadius: "9999px",
-                  backgroundColor: "rgba(255, 255, 255, 0.94)",
+                  backgroundColor: "rgba(255, 255, 255, 0.96)",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                  overflow: "hidden",
                 }}
-              />
+              >
+                <div
+                  style={{
+                    height: "100%",
+                    width: `${timelinePct}%`,
+                    backgroundColor: "#82b536",
+                    borderRadius: "9999px",
+                    transition: "width 120ms linear",
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>

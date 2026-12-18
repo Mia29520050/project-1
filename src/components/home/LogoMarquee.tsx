@@ -42,19 +42,16 @@ const ROW_3: LogoItem[] = [
   { name: "A+E Networks", src: "/assets/logos/ae.svg" },
 ];
 
-const MarqueeRow: React.FC<{ items: LogoItem[]; direction: "left" | "right" }> = ({
+const MarqueeRow: React.FC<{ items: LogoItem[]; speed: "slow" | "medium" | "calm" }> = ({
   items,
-  direction,
+  speed,
 }) => {
   const repeated = [...items, ...items, ...items];
-  const dirClass =
-    direction === "left"
-      ? styles["marquee__track--left"]
-      : styles["marquee__track--right"];
+  const speedClass = styles[`marquee__track--${speed}`];
 
   return (
     <div className={styles.marquee}>
-      <div className={`${styles.marquee__track} ${dirClass}`}>
+      <div className={`${styles.marquee__track} ${speedClass}`}>
         {repeated.map((logo, idx) => (
           <div key={`${logo.name}-${idx}`} className={styles.marquee__item}>
             <img
@@ -84,9 +81,9 @@ export const LogoMarquee: React.FC = () => {
       </div>
 
       <div className={styles["marquee-section__rows"]}>
-        <MarqueeRow items={ROW_1} direction="left" />
-        <MarqueeRow items={ROW_2} direction="right" />
-        <MarqueeRow items={ROW_3} direction="left" />
+        <MarqueeRow items={ROW_1} speed="slow" />
+        <MarqueeRow items={ROW_2} speed="medium" />
+        <MarqueeRow items={ROW_3} speed="calm" />
       </div>
     </section>
   );
